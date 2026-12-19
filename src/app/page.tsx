@@ -1,10 +1,5 @@
-import { Suspense } from "react";
-import { ShopClient } from "@/components/shop/ShopClient";
+import { HomeClient } from "@/components/home/HomeClient";
 
 export default function HomePage() {
-  return (
-    <Suspense>
-      <ShopClient />
-    </Suspense>
-  );
+  return <HomeClient />;
 }
