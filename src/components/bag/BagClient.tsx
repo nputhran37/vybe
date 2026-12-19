@@ -49,7 +49,7 @@ export function BagClient() {
             <p className="text-[0.95rem] max-w-[38ch] mx-auto">
               Pieces you add will sit here, ready to become an outfit.
             </p>
-            <Link href="/" className="inline-block mt-6">
+            <Link href="/shop" className="inline-block mt-6">
               <Button>start shopping</Button>
             </Link>
           </div>
@@ -178,7 +178,7 @@ export function BagClient() {
 
                 <div className="mt-5">
                   <Link
-                    href="/"
+                    href="/shop"
                     className="text-[0.84rem] text-ink underline underline-offset-2 hover:text-slate"
                   >
                     ← continue browsing pieces

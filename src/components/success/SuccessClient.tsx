@@ -20,7 +20,7 @@ export function SuccessClient() {
 
   const handleContinueShopping = () => {
     clearBagAndSession();
-    router.push("/");
+    router.push("/shop");
   };
 
   const handleDownloadReceipt = () => {
@@ -91,7 +91,7 @@ export function SuccessClient() {
             <p className="text-[0.95rem] max-w-[38ch] mx-auto">
               Complete checkout to see your order confirmation here.
             </p>
-            <Link href="/" className="inline-block mt-6">
+            <Link href="/shop" className="inline-block mt-6">
               <Button>back to shop</Button>
             </Link>
           </div>

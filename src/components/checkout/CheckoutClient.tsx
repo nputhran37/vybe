@@ -312,7 +312,7 @@ export function CheckoutClient() {
             <p className="text-[0.95rem] text-sand/80 max-w-[38ch] mx-auto">
               Add a few pieces before heading to checkout.
             </p>
-            <Link href="/" className="inline-block mt-6">
+            <Link href="/shop" className="inline-block mt-6">
               <Button variant="cream">back to shop</Button>
             </Link>
           </div>

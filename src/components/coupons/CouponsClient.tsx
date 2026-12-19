@@ -285,7 +285,7 @@ export function CouponsClient() {
           <Link href="/bag">
             <Button>back to bag</Button>
           </Link>
-          <Link href="/">
+          <Link href="/shop">
             <Button variant="outline">browse pieces</Button>
           </Link>
         </div>
