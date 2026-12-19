@@ -78,7 +78,7 @@ export function HomeClient() {
         </div>
 
         {/* Bottom minimal CTAs */}
-        <div className="relative z-10 mx-auto w-full max-w-[1180px] px-[clamp(16px,4vw,40px)] pb-8 sm:pb-11">
+        <div className="relative z-10 mx-auto w-full max-w-[1180px] px-[clamp(16px,4vw,40px)] pb-20 sm:pb-24 lg:pb-28">
           <motion.div
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
@@ -121,9 +121,8 @@ export function HomeClient() {
             {JOURNEY_STEPS.map((step, idx) => (
               <div
                 key={step.num}
-                className={`py-5 pr-5 border-b lg:border-b-0 border-taupe ${
-                  idx < JOURNEY_STEPS.length - 1 ? "lg:border-r lg:pr-5" : ""
-                } ${idx > 0 ? "lg:pl-5" : ""}`}
+                className={`py-5 pr-5 border-b lg:border-b-0 border-taupe ${idx < JOURNEY_STEPS.length - 1 ? "lg:border-r lg:pr-5" : ""
+                  } ${idx > 0 ? "lg:pl-5" : ""}`}
               >
                 <span className="font-mono text-[0.72rem] text-slate">
                   {step.num}
