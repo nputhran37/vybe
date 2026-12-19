@@ -14,12 +14,15 @@ export interface ProductVariant {
   inStock?: boolean;
 }
 
+export type ProductGender = "women" | "men" | "unisex";
+
 export interface Product {
   id: string;
   slug: string;
   brand: string;
   name: string;
   category: string;
+  gender: ProductGender;
   palette: PaletteId;
   description: string;
   price: number;

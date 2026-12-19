@@ -165,9 +165,11 @@ function findMatchingProduct(
   seedOffset: number,
   excludeIds: Set<string>
 ): Product | undefined {
-  const baseCandidates = PRODUCTS.filter(
-    (p) => p.category === role && !excludeIds.has(p.id)
-  );
+  const baseCandidates = PRODUCTS.filter((p) => {
+    if (p.category !== role || excludeIds.has(p.id)) return false;
+    if (preferences.gender === "Men" && p.gender === "women") return false;
+    return true;
+  });
   const modestyFiltered =
     preferences.modesty === "Full coverage"
       ? baseCandidates.filter(
@@ -493,7 +495,10 @@ export function generateOutfitRecommendations(
       pieces.push(ownedToPiece(ownedShoe));
       anchorColorIds.push(ownedShoe.color);
     } else {
-      const suggestion = FOOTWEAR_SUGGESTIONS[preferences.aesthetic];
+      const suggestion =
+      preferences.gender === "Men" && preferences.aesthetic === "Chic"
+        ? "Polished black leather loafers or minimalist Chelsea boots"
+        : FOOTWEAR_SUGGESTIONS[preferences.aesthetic];
       const shoeColor =
         anchorColorIds.includes("black") && i % 2 === 1 ? "black" : "white";
       pieces.push({

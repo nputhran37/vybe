@@ -11,6 +11,7 @@ import type {
 import { deleteWardrobeImage } from "@/lib/imageDb";
 
 export const DEFAULT_PREFERENCES: StylingPreferences = {
+  gender: "Unisex",
   occasion: "Casual outing",
   aesthetic: "Minimal",
   preferredColors: ["white", "beige", "black"],

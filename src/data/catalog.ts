@@ -25,6 +25,7 @@ export const PRODUCTS: Product[] = [
     brand: "Common Edit",
     name: "The Everyday Oxford Shirt",
     category: "Tops",
+    gender: "unisex",
     palette: "cream",
     description:
       "Crisp organic cotton oxford with a relaxed collar and mother-of-pearl buttons. Built to anchor denim, tailoring, or evening knits.",
@@ -44,6 +45,7 @@ export const PRODUCTS: Product[] = [
     brand: "Line Study",
     name: "Relaxed Wide-Leg Trouser",
     category: "Bottoms",
+    gender: "unisex",
     palette: "sand",
     description:
       "Fluid wool-blend twill trouser with crisp double front pleats and a clean high waist that drapes effortlessly.",
@@ -63,6 +65,7 @@ export const PRODUCTS: Product[] = [
     brand: "Grey Matter",
     name: "Unlined Wool Blazer",
     category: "Outerwear",
+    gender: "unisex",
     palette: "ink",
     description:
       "Soft-shouldered single-breasted blazer cut from breathable merino wool. Zero bulk, effortless layering across seasons.",
@@ -82,6 +85,7 @@ export const PRODUCTS: Product[] = [
     brand: "Field & Form",
     name: "Slip Column Dress",
     category: "Dresses",
+    gender: "women",
     palette: "taupe",
     description:
       "Bias-cut matte silk column dress in warm taupe. Wear solo after dusk or layered under the Unlined Wool Blazer.",
@@ -101,6 +105,7 @@ export const PRODUCTS: Product[] = [
     brand: "Common Edit",
     name: "Merino Crew Sweater",
     category: "Tops",
+    gender: "unisex",
     palette: "slate",
     description:
       "Fine-gauge extra-soft merino knit in muted slate blue-grey with ribbed cuffs and a timeless crew neckline.",
@@ -120,6 +125,7 @@ export const PRODUCTS: Product[] = [
     brand: "Line Study",
     name: "Straight Rinse Denim",
     category: "Bottoms",
+    gender: "unisex",
     palette: "ink",
     description:
       "Mid-weight rigid cotton denim rinsed to a deep ink finish with a straight tailored leg and clean tonal stitching.",
@@ -139,6 +145,7 @@ export const PRODUCTS: Product[] = [
     brand: "Grey Matter",
     name: "Cocoon Trench",
     category: "Outerwear",
+    gender: "unisex",
     palette: "sand",
     description:
       "Water-resistant cotton gabardine trench cut with generous raglan sleeves and a sculptural waist tie.",
@@ -158,6 +165,7 @@ export const PRODUCTS: Product[] = [
     brand: "Field & Form",
     name: "Silk Cami Top",
     category: "Tops",
+    gender: "women",
     palette: "cream",
     description:
       "Double-layered ivory crepe de chine camisole with fine adjustable straps. Designed as a clean base under tailoring.",
@@ -177,6 +185,7 @@ export const PRODUCTS: Product[] = [
     brand: "Line Study",
     name: "Tailored Pleat Skirt",
     category: "Bottoms",
+    gender: "women",
     palette: "taupe",
     description:
       "Midi-length knife-pleated skirt in matte taupe suiting with hidden side zip and graceful movement.",
@@ -196,6 +205,7 @@ export const PRODUCTS: Product[] = [
     brand: "Common Edit",
     name: "Minimal Leather Belt",
     category: "Accessories",
+    gender: "unisex",
     palette: "ink",
     description:
       "Vegetable-tanned full-grain leather belt finished with a brushed solid brass pin buckle.",
@@ -215,6 +225,7 @@ export const PRODUCTS: Product[] = [
     brand: "Grey Matter",
     name: "Structured Canvas Tote",
     category: "Accessories",
+    gender: "unisex",
     palette: "sand",
     description:
       "Heavyweight unbleached cotton canvas carryall with bridle leather straps and a padded 14-inch laptop sleeve.",
@@ -233,6 +244,7 @@ export const PRODUCTS: Product[] = [
     brand: "Field & Form",
     name: "Oversized Linen Shirt",
     category: "Tops",
+    gender: "unisex",
     palette: "sand",
     description:
       "Garment-washed European flax linen shirt in warm sand with dropped shoulders and curved hem.",
@@ -252,6 +264,7 @@ export const PRODUCTS: Product[] = [
     brand: "VYBE Studio",
     name: "The Neutral Capsule",
     category: "Capsules",
+    gender: "women",
     palette: "taupe",
     description:
       "Our signature five-piece modular wardrobe curated to generate 20+ cohesive outfits effortlessly.",
@@ -272,6 +285,7 @@ export const PRODUCTS: Product[] = [
     brand: "VYBE Studio",
     name: "The Weekend Capsule",
     category: "Capsules",
+    gender: "unisex",
     palette: "slate",
     description:
       "Four relaxed essentials balanced around slate and ink for unhurried travel and everyday wear.",

@@ -8,6 +8,7 @@ import {
   AESTHETICS,
   COLOR_OPTIONS,
   FIT_OPTIONS,
+  GENDER_OPTIONS,
   PATTERN_OPTIONS,
   WARDROBE_CATEGORIES,
   type Aesthetic,
@@ -83,6 +84,7 @@ export function DescribeClient() {
   const router = useRouter();
   const addWardrobeItem = useStylistStore((s) => s.addWardrobeItem);
   const updatePreferences = useStylistStore((s) => s.updatePreferences);
+  const currentGender = useStylistStore((s) => s.preferences.gender ?? "Unisex");
   const showToast = useVybeStore((s) => s.showToast);
 
   const [category, setCategory] = useState<WardrobeCategory>("Bottoms");
@@ -197,6 +199,31 @@ export function DescribeClient() {
           noValidate
         >
           <div className="space-y-5 border border-taupe bg-cream p-6">
+            {/* Gender */}
+            <div>
+              <span className="block font-mono text-[0.7rem] uppercase tracking-[0.1em] text-slate mb-2">
+                Styling for
+              </span>
+              <div className="flex flex-wrap gap-2">
+                {GENDER_OPTIONS.map((g) => (
+                  <button
+                    key={g}
+                    type="button"
+                    onClick={() => updatePreferences({ gender: g })}
+                    aria-pressed={currentGender === g}
+                    className={cn(
+                      "rounded-full border px-3.5 py-1.5 text-[0.8rem] transition-colors cursor-pointer",
+                      currentGender === g
+                        ? "border-ink bg-ink text-cream"
+                        : "border-taupe text-ink hover:border-ink"
+                    )}
+                  >
+                    {g}
+                  </button>
+                ))}
+              </div>
+            </div>
+
             {/* Category */}
             <div>
               <span className="block font-mono text-[0.7rem] uppercase tracking-[0.1em] text-slate mb-2">

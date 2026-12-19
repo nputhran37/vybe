@@ -14,6 +14,14 @@ import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
 type SortOption = "" | "price-asc" | "price-desc" | "discount";
+type GenderFilter = "all" | "women" | "men" | "unisex";
+
+const GENDER_FILTERS: { id: GenderFilter; label: string }[] = [
+  { id: "all", label: "All" },
+  { id: "women", label: "Women" },
+  { id: "men", label: "Men" },
+  { id: "unisex", label: "Unisex" },
+];
 
 export function ShopClient() {
   const searchParams = useSearchParams();
@@ -23,6 +31,7 @@ export function ShopClient() {
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState("");
   const [category, setCategory] = useState<string>("All");
+  const [genderFilter, setGenderFilter] = useState<GenderFilter>("all");
   const [palette, setPalette] = useState<PaletteId | null>(null);
   const [sort, setSort] = useState<SortOption>("");
   const [showWishOnly, setShowWishOnly] = useState(
@@ -42,6 +51,13 @@ export function ShopClient() {
     }
     if (category !== "All") {
       list = list.filter((p) => p.category === category);
+    }
+    if (genderFilter === "women") {
+      list = list.filter((p) => p.gender === "women" || p.gender === "unisex");
+    } else if (genderFilter === "men") {
+      list = list.filter((p) => p.gender === "men" || p.gender === "unisex");
+    } else if (genderFilter === "unisex") {
+      list = list.filter((p) => p.gender === "unisex");
     }
     if (palette) {
       list = list.filter((p) => p.palette === palette);
@@ -68,11 +84,12 @@ export function ShopClient() {
     }
 
     return list;
-  }, [category, hydrated, palette, search, showWishOnly, sort, wishlist]);
+  }, [category, genderFilter, hydrated, palette, search, showWishOnly, sort, wishlist]);
 
   const clearFilters = () => {
     setSearch("");
     setCategory("All");
+    setGenderFilter("all");
     setPalette(null);
     setSort("");
     setShowWishOnly(false);
@@ -81,6 +98,7 @@ export function ShopClient() {
   const hasActiveFilters =
     Boolean(search.trim()) ||
     category !== "All" ||
+    genderFilter !== "all" ||
     Boolean(palette) ||
     showWishOnly;
 
@@ -188,6 +206,25 @@ export function ShopClient() {
             })}
           </div>
 
+          <div className="flex flex-wrap gap-1.5" role="group" aria-label="Filter by gender">
+            {GENDER_FILTERS.map((g) => (
+              <button
+                key={g.id}
+                type="button"
+                onClick={() => setGenderFilter(g.id)}
+                aria-pressed={genderFilter === g.id}
+                className={cn(
+                  "border px-3 py-1.5 text-[0.78rem] font-mono uppercase tracking-[0.04em] transition-colors cursor-pointer",
+                  genderFilter === g.id
+                    ? "border-ink bg-ink text-cream"
+                    : "border-taupe text-ink hover:border-ink"
+                )}
+              >
+                {g.label}
+              </button>
+            ))}
+          </div>
+
           <div
             className="flex flex-wrap gap-1.5"
             role="group"
@@ -233,6 +270,7 @@ export function ShopClient() {
               {filteredProducts.length} piece
               {filteredProducts.length === 1 ? "" : "s"}
               {showWishOnly ? " in your wishlist" : ""}
+              {genderFilter !== "all" ? ` · ${genderFilter}` : ""}
               {palette ? ` · palette: ${palette}` : ""}
             </span>
             {hasActiveFilters ? (

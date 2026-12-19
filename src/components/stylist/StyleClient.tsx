@@ -8,6 +8,7 @@ import {
   AESTHETICS,
   COLOR_OPTIONS,
   FIT_OPTIONS,
+  GENDER_OPTIONS,
   MODESTY_OPTIONS,
   OCCASIONS,
   WEATHER_OPTIONS,
@@ -127,6 +128,31 @@ export function StyleClient() {
               </div>
             </section>
           ) : null}
+
+          {/* Styling For (Gender) */}
+          <section className="border border-taupe bg-cream p-5">
+            <h2 className="font-mono text-[0.7rem] uppercase tracking-[0.12em] text-slate mb-3">
+              Styling for
+            </h2>
+            <div className="flex flex-wrap gap-2">
+              {GENDER_OPTIONS.map((g) => (
+                <button
+                  key={g}
+                  type="button"
+                  onClick={() => updatePreferences({ gender: g })}
+                  aria-pressed={(preferences.gender ?? "Unisex") === g}
+                  className={cn(
+                    "rounded-full border px-4 py-2 text-[0.86rem] transition-colors cursor-pointer",
+                    (preferences.gender ?? "Unisex") === g
+                      ? "border-ink bg-ink text-cream"
+                      : "border-taupe text-ink hover:border-ink"
+                  )}
+                >
+                  {g}
+                </button>
+              ))}
+            </div>
+          </section>
 
           {/* Occasion */}
           <section className="border border-taupe bg-cream p-5">

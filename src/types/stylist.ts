@@ -15,6 +15,10 @@ export const WARDROBE_CATEGORIES: WardrobeCategory[] = [
   "Accessories",
 ];
 
+export type GenderOption = "Women" | "Men" | "Unisex";
+
+export const GENDER_OPTIONS: GenderOption[] = ["Women", "Men", "Unisex"];
+
 export type Occasion =
   | "College"
   | "Casual outing"
@@ -141,6 +145,7 @@ export interface WardrobeItem {
 }
 
 export interface StylingPreferences {
+  gender: GenderOption;
   occasion: Occasion;
   aesthetic: Aesthetic;
   preferredColors: string[];
