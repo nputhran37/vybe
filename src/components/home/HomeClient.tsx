@@ -78,7 +78,7 @@ export function HomeClient() {
         </div>
 
         {/* Bottom minimal CTAs */}
-        <div className="relative z-10 mx-auto w-full max-w-[1180px] px-[clamp(16px,4vw,40px)] pb-20 sm:pb-24 lg:pb-28">
+        <div className="relative z-10 mx-auto w-full max-w-[1180px] px-[clamp(16px,4vw,40px)] pb-28 sm:pb-36 lg:pb-44">
           <motion.div
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
