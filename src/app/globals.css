@@ -1,18 +1,148 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --ink: #252323;
+  --slate: #70798c;
+  --cream: #f5f1ed;
+  --sand: #dad2bc;
+  --taupe: #a99985;
+  --error: #7a3b2e;
+  --error-dark: #e7b39e;
+  --error-bg: #f3e3df;
+  --error-ink: #5c2c21;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-dm-sans), "DM Sans", ui-sans-serif, system-ui, sans-serif;
-  --font-serif: var(--font-playfair-display), "Playfair Display", Georgia, serif;
+  --color-ink: var(--ink);
+  --color-slate: var(--slate);
+  --color-cream: var(--cream);
+  --color-sand: var(--sand);
+  --color-taupe: var(--taupe);
+  --color-error: var(--error);
+  --color-error-dark: var(--error-dark);
+  --color-error-bg: var(--error-bg);
+  --color-error-ink: var(--error-ink);
+  --font-serif: var(--font-fraunces), "Fraunces", Georgia, serif;
+  --font-sans: var(--font-fraunces), "Fraunces", Georgia, serif;
+  --font-mono: var(--font-space-mono), "Space Mono", ui-monospace, monospace;
 }
 
+html,
 body {
-  background: var(--background);
-  color: var(--foreground);
+  background-color: var(--cream);
+  color: var(--ink);
+  color-scheme: light;
+  font-optical-sizing: auto;
+  font-variant-numeric: tabular-nums;
+}
+
+::selection {
+  background: var(--ink);
+  color: var(--cream);
+}
+
+:focus-visible {
+  outline: 2px solid var(--slate);
+  outline-offset: 2px;
+}
+
+/* Screen-specific ledger paper surfaces */
+[data-screen="shop"] {
+  background-color: var(--cream);
+}
+
+[data-screen="bag"] {
+  background-color: var(--sand);
+}
+
+[data-screen="coupons"] {
+  background-color: var(--sand);
+  background-image: repeating-linear-gradient(
+    135deg,
+    rgba(37, 35, 35, 0.05) 0 2px,
+    transparent 2px 15px
+  );
+}
+
+[data-screen="checkout"] {
+  background-color: var(--ink);
+  color: var(--cream);
+}
+
+[data-screen="success"] {
+  background: radial-gradient(
+    ellipse 70% 55% at 50% 10%,
+    var(--sand) 0%,
+    var(--cream) 65%
+  );
+}
+
+/* Perforated ticket notch styling for coupon cards */
+.vybe-ticket {
+  background-image:
+    radial-gradient(circle at 0 50%, var(--sand) 7px, transparent 7.5px),
+    radial-gradient(circle at 100% 50%, var(--sand) 7px, transparent 7.5px);
+  background-position: left center, right center;
+  background-size: 16px 100%;
+  background-repeat: no-repeat;
+  background-color: var(--cream);
+}
+
+/* Shimmer skeleton loader */
+.vybe-skel {
+  background: linear-gradient(
+    100deg,
+    var(--sand) 30%,
+    #e8e1d4 48%,
+    var(--sand) 66%
+  );
+  background-size: 250% 100%;
+  animation: vybe-shine 1.3s infinite ease-in-out;
+}
+
+@keyframes vybe-shine {
+  0% {
+    background-position: 150% 0;
+  }
+  100% {
+    background-position: -50% 0;
+  }
+}
+
+/* Animated success SVG tick */
+.vybe-tick circle {
+  stroke: var(--ink);
+  stroke-width: 2;
+  fill: none;
+  stroke-dasharray: 220;
+  stroke-dashoffset: 220;
+  animation: vybe-draw 0.7s ease forwards;
+}
+
+.vybe-tick path {
+  stroke: var(--ink);
+  stroke-width: 3;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 45;
+  stroke-dashoffset: 45;
+  animation: vybe-draw 0.4s 0.55s ease forwards;
+}
+
+@keyframes vybe-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vybe-skel {
+    animation: none;
+  }
+  .vybe-tick circle,
+  .vybe-tick path {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
 }

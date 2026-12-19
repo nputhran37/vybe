@@ -1,33 +1,43 @@
-import type { Metadata } from "next";
-import { DM_Sans, Playfair_Display } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Fraunces, Space_Mono } from "next/font/google";
 import "./globals.css";
 
-const dmSans = DM_Sans({
+const fraunces = Fraunces({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-dm-sans",
+  weight: ["300", "400", "500", "600", "700"],
+  style: ["normal", "italic"],
+  variable: "--font-fraunces",
   display: "swap",
 });
 
-const playfairDisplay = Playfair_Display({
+const spaceMono = Space_Mono({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-playfair-display",
+  weight: ["400", "700"],
+  variable: "--font-space-mono",
   display: "swap",
 });
 
 export const metadata: Metadata = {
-  title: "Quickeee Store — Shopping Flow",
-  description: "End-to-end 5-screen shopping flow built with Next.js, TypeScript, Tailwind CSS, Zustand, and Framer Motion.",
+  title: "VYBE — Wear your frequency",
+  description:
+    "A capsule-wardrobe shopping flow designed like a tailor's fitting-room ledger. Shop by colour palette, build outfits intelligently, and check out with ease.",
+};
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  themeColor: "#f5f1ed",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${dmSans.variable} ${playfairDisplay.variable} h-full antialiased`}
+      className={`${fraunces.variable} ${spaceMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col font-sans">{children}</body>
+      <body className="min-h-dvh flex flex-col bg-cream text-ink font-serif overflow-x-clip">
+        {children}
+      </body>
     </html>
   );
 }
