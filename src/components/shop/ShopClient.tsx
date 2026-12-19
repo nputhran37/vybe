@@ -93,27 +93,32 @@ export function ShopClient() {
       onToggleWishOnly={() => setShowWishOnly((prev) => !prev)}
     >
       {/* Full-bleed Monochrome Editorial Shop Banner */}
-      <section className="relative w-full overflow-hidden border-b border-taupe bg-ink min-h-[340px] sm:min-h-[420px] lg:min-h-[470px] flex flex-col justify-end">
+      <section className="relative w-full overflow-hidden border-b border-taupe bg-ink min-h-[380px] sm:min-h-[450px] lg:min-h-[520px] flex flex-col justify-between">
         <Image
-          src="/images/checkout-bg.jpg"
-          alt="VYBE monochrome editorial campaign"
+          src="/images/shop-banner.jpg"
+          alt="VYBE monochrome architectural editorial campaign"
           fill
           priority
           sizes="100vw"
-          className="object-cover object-[50%_18%]"
+          className="object-cover object-[50%_28%]"
         />
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-t from-ink/88 via-ink/30 to-ink/25"
+          className="absolute inset-0 bg-gradient-to-b from-ink/80 via-ink/10 to-ink/60"
         />
-        <div className="relative z-10 mx-auto w-full max-w-[1180px] px-[clamp(16px,4vw,40px)] pb-10 pt-24">
-          <p className="font-mono text-[0.68rem] tracking-[0.16em] uppercase text-sand/90 mb-2">
+        <div className="relative z-10 mx-auto w-full max-w-[1180px] px-[clamp(16px,4vw,40px)] pt-10 sm:pt-12 text-center">
+          <p className="font-mono text-[0.65rem] tracking-[0.18em] uppercase text-sand/90 mb-2">
             VYBE · Capsule Edit
           </p>
-          <h1 className="text-[clamp(2.2rem,5vw,3.6rem)] leading-[0.98] font-semibold tracking-[-0.025em] text-cream drop-shadow-sm">
-            Less. <i className="font-normal italic text-sand">Better.</i>
+          <h1 className="text-[clamp(1.65rem,4.2vw,3.15rem)] leading-[1.04] font-semibold tracking-[0.03em] text-cream uppercase drop-shadow-sm">
+            This is where your{" "}
+            <i className="font-normal italic normal-case tracking-[-0.01em] text-sand">
+              vybe
+            </i>{" "}
+            begins.
           </h1>
         </div>
+        <div className="h-8" aria-hidden="true" />
       </section>
 
       <div className="mx-auto max-w-[1180px] px-[clamp(16px,4vw,40px)]">
