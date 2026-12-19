@@ -166,7 +166,7 @@ function findMatchingProduct(
   excludeIds: Set<string>
 ): Product | undefined {
   const candidates = PRODUCTS.filter(
-    (p) => p.category === role && p.category !== "Capsules" && !excludeIds.has(p.id)
+    (p) => p.category === role && !excludeIds.has(p.id)
   );
   if (candidates.length === 0) return undefined;
 
