@@ -1,0 +1,292 @@
+import type { PaletteOption, Product } from "@/types/store";
+
+export const PALETTES: PaletteOption[] = [
+  { id: "ink", hex: "#252323", label: "ink" },
+  { id: "slate", hex: "#70798c", label: "slate" },
+  { id: "sand", hex: "#dad2bc", label: "sand" },
+  { id: "taupe", hex: "#a99985", label: "taupe" },
+  { id: "cream", hex: "#f5f1ed", label: "ivory" },
+];
+
+export const CATEGORIES = [
+  "All",
+  "Tops",
+  "Bottoms",
+  "Outerwear",
+  "Dresses",
+  "Accessories",
+  "Capsules",
+] as const;
+
+export const PRODUCTS: Product[] = [
+  {
+    id: "p1",
+    slug: "the-everyday-oxford-shirt",
+    brand: "Common Edit",
+    name: "The Everyday Oxford Shirt",
+    category: "Tops",
+    palette: "cream",
+    description:
+      "Crisp organic cotton oxford with a relaxed collar and mother-of-pearl buttons. Built to anchor denim, tailoring, or evening knits.",
+    price: 1899,
+    mrp: 2799,
+    image: "/images/p1-oxford-shirt.jpg",
+    pairs: 5,
+    variants: ["XS", "S", "M", "L", "XL"].map((s) => ({
+      id: s.toLowerCase(),
+      label: s,
+      type: "size",
+    })),
+  },
+  {
+    id: "p2",
+    slug: "relaxed-wide-leg-trouser",
+    brand: "Line Study",
+    name: "Relaxed Wide-Leg Trouser",
+    category: "Bottoms",
+    palette: "sand",
+    description:
+      "Fluid wool-blend twill trouser with crisp double front pleats and a clean high waist that drapes effortlessly.",
+    price: 2399,
+    mrp: 3499,
+    image: "/images/p2-wide-trouser.jpg",
+    pairs: 6,
+    variants: ["XS", "S", "M", "L", "XL"].map((s) => ({
+      id: s.toLowerCase(),
+      label: s,
+      type: "size",
+    })),
+  },
+  {
+    id: "p3",
+    slug: "unlined-wool-blazer",
+    brand: "Grey Matter",
+    name: "Unlined Wool Blazer",
+    category: "Outerwear",
+    palette: "ink",
+    description:
+      "Soft-shouldered single-breasted blazer cut from breathable merino wool. Zero bulk, effortless layering across seasons.",
+    price: 6499,
+    mrp: 9999,
+    image: "/images/p3-wool-blazer.jpg",
+    pairs: 4,
+    variants: ["S", "M", "L", "XL"].map((s) => ({
+      id: s.toLowerCase(),
+      label: s,
+      type: "size",
+    })),
+  },
+  {
+    id: "p4",
+    slug: "slip-column-dress",
+    brand: "Field & Form",
+    name: "Slip Column Dress",
+    category: "Dresses",
+    palette: "taupe",
+    description:
+      "Bias-cut matte silk column dress in warm taupe. Wear solo after dusk or layered under the Unlined Wool Blazer.",
+    price: 3299,
+    mrp: 4799,
+    image: "/images/p4-slip-dress.jpg",
+    pairs: 2,
+    variants: ["XS", "S", "M", "L"].map((s) => ({
+      id: s.toLowerCase(),
+      label: s,
+      type: "size",
+    })),
+  },
+  {
+    id: "p5",
+    slug: "merino-crew-sweater",
+    brand: "Common Edit",
+    name: "Merino Crew Sweater",
+    category: "Tops",
+    palette: "slate",
+    description:
+      "Fine-gauge extra-soft merino knit in muted slate blue-grey with ribbed cuffs and a timeless crew neckline.",
+    price: 2799,
+    mrp: 3999,
+    image: "/images/p5-merino-sweater.jpg",
+    pairs: 7,
+    variants: ["XS", "S", "M", "L", "XL"].map((s) => ({
+      id: s.toLowerCase(),
+      label: s,
+      type: "size",
+    })),
+  },
+  {
+    id: "p6",
+    slug: "straight-rinse-denim",
+    brand: "Line Study",
+    name: "Straight Rinse Denim",
+    category: "Bottoms",
+    palette: "ink",
+    description:
+      "Mid-weight rigid cotton denim rinsed to a deep ink finish with a straight tailored leg and clean tonal stitching.",
+    price: 2999,
+    mrp: 4299,
+    image: "/images/p6-rinse-denim.jpg",
+    pairs: 8,
+    variants: ["26", "28", "30", "32", "34"].map((s) => ({
+      id: s,
+      label: s,
+      type: "size",
+    })),
+  },
+  {
+    id: "p7",
+    slug: "cocoon-trench",
+    brand: "Grey Matter",
+    name: "Cocoon Trench",
+    category: "Outerwear",
+    palette: "sand",
+    description:
+      "Water-resistant cotton gabardine trench cut with generous raglan sleeves and a sculptural waist tie.",
+    price: 7999,
+    mrp: 11999,
+    image: "/images/p7-cocoon-trench.jpg",
+    pairs: 3,
+    variants: ["S", "M", "L", "XL"].map((s) => ({
+      id: s.toLowerCase(),
+      label: s,
+      type: "size",
+    })),
+  },
+  {
+    id: "p8",
+    slug: "silk-cami-top",
+    brand: "Field & Form",
+    name: "Silk Cami Top",
+    category: "Tops",
+    palette: "cream",
+    description:
+      "Double-layered ivory crepe de chine camisole with fine adjustable straps. Designed as a clean base under tailoring.",
+    price: 1699,
+    mrp: 2499,
+    image: "/images/p8-silk-cami.jpg",
+    pairs: 5,
+    variants: ["XS", "S", "M", "L"].map((s) => ({
+      id: s.toLowerCase(),
+      label: s,
+      type: "size",
+    })),
+  },
+  {
+    id: "p9",
+    slug: "tailored-pleat-skirt",
+    brand: "Line Study",
+    name: "Tailored Pleat Skirt",
+    category: "Bottoms",
+    palette: "taupe",
+    description:
+      "Midi-length knife-pleated skirt in matte taupe suiting with hidden side zip and graceful movement.",
+    price: 2199,
+    mrp: 3199,
+    image: "/images/p9-pleat-skirt.jpg",
+    pairs: 4,
+    variants: ["XS", "S", "M", "L"].map((s) => ({
+      id: s.toLowerCase(),
+      label: s,
+      type: "size",
+    })),
+  },
+  {
+    id: "p10",
+    slug: "minimal-leather-belt",
+    brand: "Common Edit",
+    name: "Minimal Leather Belt",
+    category: "Accessories",
+    palette: "ink",
+    description:
+      "Vegetable-tanned full-grain leather belt finished with a brushed solid brass pin buckle.",
+    price: 1299,
+    mrp: 1899,
+    image: "/images/p10-leather-belt.jpg",
+    pairs: 9,
+    variants: [
+      { id: "black", label: "Black", type: "color", colorHex: "#252323" },
+      { id: "tan", label: "Tan", type: "color", colorHex: "#a99985" },
+      { id: "sand", label: "Sand", type: "color", colorHex: "#dad2bc" },
+    ],
+  },
+  {
+    id: "p11",
+    slug: "structured-canvas-tote",
+    brand: "Grey Matter",
+    name: "Structured Canvas Tote",
+    category: "Accessories",
+    palette: "sand",
+    description:
+      "Heavyweight unbleached cotton canvas carryall with bridle leather straps and a padded 14-inch laptop sleeve.",
+    price: 3499,
+    mrp: 4999,
+    image: "/images/p11-canvas-tote.jpg",
+    pairs: 6,
+    variants: [
+      { id: "sand", label: "Sand", type: "color", colorHex: "#dad2bc" },
+      { id: "ink", label: "Ink", type: "color", colorHex: "#252323" },
+    ],
+  },
+  {
+    id: "p12",
+    slug: "oversized-linen-shirt",
+    brand: "Field & Form",
+    name: "Oversized Linen Shirt",
+    category: "Tops",
+    palette: "sand",
+    description:
+      "Garment-washed European flax linen shirt in warm sand with dropped shoulders and curved hem.",
+    price: 2099,
+    mrp: 2999,
+    image: "/images/p12-linen-shirt.jpg",
+    pairs: 5,
+    variants: ["S", "M", "L", "XL"].map((s) => ({
+      id: s.toLowerCase(),
+      label: s,
+      type: "size",
+    })),
+  },
+  {
+    id: "p13",
+    slug: "the-neutral-capsule",
+    brand: "VYBE Studio",
+    name: "The Neutral Capsule",
+    category: "Capsules",
+    palette: "taupe",
+    description:
+      "Our signature five-piece modular wardrobe curated to generate 20+ cohesive outfits effortlessly.",
+    price: 9499,
+    mrp: 14999,
+    image: "/images/p13-neutral-capsule.jpg",
+    includes:
+      "5 pieces — oxford shirt, wide-leg trouser, blazer, tee, pleat skirt",
+    variants: ["XS", "S", "M", "L"].map((s) => ({
+      id: s.toLowerCase(),
+      label: s,
+      type: "size",
+    })),
+  },
+  {
+    id: "p14",
+    slug: "the-weekend-capsule",
+    brand: "VYBE Studio",
+    name: "The Weekend Capsule",
+    category: "Capsules",
+    palette: "slate",
+    description:
+      "Four relaxed essentials balanced around slate and ink for unhurried travel and everyday wear.",
+    price: 7299,
+    mrp: 10999,
+    image: "/images/p14-weekend-capsule.jpg",
+    includes: "4 pieces — sweater, denim, tote, belt",
+    variants: ["XS", "S", "M", "L", "XL"].map((s) => ({
+      id: s.toLowerCase(),
+      label: s,
+      type: "size",
+    })),
+  },
+];
+
+export function findProductById(id: string): Product | undefined {
+  return PRODUCTS.find((p) => p.id === id);
+}
