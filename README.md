@@ -1,15 +1,6 @@
-﻿# VYBE
+# VYBE
 
-**Style what you own. Discover what you need.**
-
-VYBE is a client-side personal wardrobe stylist and fashion shopping flow. Instead of pushing you to buy more from scratch, it starts with clothes you already own and builds outfits around them first.
-
-## How it works
-
-1. **Upload or describe** items already in your closet (stored locally in your browser with IndexedDB and localStorage).
-2. **Pick your brief**: who you are styling for (Women, Men, Unisex), occasion, aesthetic, preferred tones, weather, and coverage.
-3. **Get outfit ideas** generated locally with a rule-based engine that prioritizes your own pieces and flags only genuine gaps.
-4. **Shop missing pieces** through a complete five-screen shopping flow: product listing, bag, coupons, mocked checkout (UPI, Card, Net banking, COD), and order confirmation with a printable invoice.
+VYBE is a client-side personal wardrobe stylist and fashion shopping app built around one simple idea: style what you own first, and shop only for what is missing. Upload photos of your clothes or describe an item manually, pick who you are dressing for, your occasion, and your aesthetic, and VYBE builds outfit combinations prioritizing your own closet using a local rule-based engine before letting you fill any gaps through a five-screen shopping flow (product listing, bag, coupons, mocked checkout, and order success with a printable invoice). Everything runs locally in the browser with no backend, database, or AI model required.
 
 ## Run locally
 
@@ -18,4 +9,4 @@ npm install
 npm run dev
 ```
 
-No backend, database, or external AI model required.
+Open `http://localhost:3000`.
