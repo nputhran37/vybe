@@ -7,6 +7,7 @@ import { useRouter } from "next/navigation";
 import { motion } from "framer-motion";
 import { Download } from "lucide-react";
 import { formatDate, formatDateTime, formatINR } from "@/lib/format";
+import { buildReceiptHtml } from "@/lib/receipt";
 import { useHasHydrated, useVybeStore } from "@/store/useStore";
 import { PageShell } from "@/components/layout/PageShell";
 import { Button } from "@/components/ui/button";
@@ -25,53 +26,31 @@ export function SuccessClient() {
 
   const handleDownloadReceipt = () => {
     if (!order) return;
-    const lines = [
-      "========================================",
-      "VYBE — Wear your frequency",
-      "ORDER RECEIPT (MOCKED)",
-      "========================================",
-      `Order ID:        ${order.orderId}`,
-      `Placed on:       ${formatDateTime(order.createdAt)}`,
-      `Payment method:  ${order.payment.label}`,
-      `Est. delivery:   ${formatDate(order.estimatedDelivery)}`,
-      `Delivery slot:   ${order.deliverySlot}`,
-      "",
-      "DELIVERY ADDRESS",
-      `${order.address.fullName} [${order.address.tag}]`,
-      order.address.line1,
-      order.address.line2 ?? "",
-      `${order.address.city}, ${order.address.state} ${order.address.pincode}`,
-      "",
-      "ITEMS",
-      ...order.items.map(
-        (i) =>
-          `- ${i.name} (${i.variantLabel}) x${i.quantity}   ${formatINR(i.price * i.quantity)}`
-      ),
-      "",
-      "----------------------------------------",
-      `Total MRP:       ${formatINR(order.breakdown.totalMrp)}`,
-      `Product discount: -${formatINR(order.breakdown.productDiscount)}`,
-      order.appliedCouponCode
-        ? `Coupon (${order.appliedCouponCode}): -${formatINR(order.breakdown.couponDiscount)}`
-        : "",
-      `Delivery:        ${order.breakdown.deliveryFee === 0 ? "Free" : formatINR(order.breakdown.deliveryFee)}`,
-      `AMOUNT PAID:     ${formatINR(order.breakdown.amountPayable)}`,
-      "========================================",
-      "Thank you for shopping with VYBE.",
-    ].filter((line) => line !== "");
-
-    const blob = new Blob([lines.join("\n")], {
-      type: "text/plain;charset=utf-8",
-    });
+    const html = buildReceiptHtml(order);
+    const blob = new Blob([html], { type: "text/html;charset=utf-8" });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = `VYBE-Receipt-${order.orderId}.txt`;
+    a.download = `VYBE-Invoice-${order.orderId}.html`;
     document.body.appendChild(a);
     a.click();
     a.remove();
     URL.revokeObjectURL(url);
-    showToast("Receipt downloaded");
+    showToast("Formatted invoice downloaded");
+  };
+
+  const handlePrintReceipt = () => {
+    if (!order) return;
+    const html = buildReceiptHtml(order);
+    const popup = window.open("", "_blank", "width=840,height=920");
+    if (!popup) {
+      handleDownloadReceipt();
+      return;
+    }
+    popup.document.open();
+    popup.document.write(html);
+    popup.document.close();
+    popup.focus();
   };
 
   return (
@@ -199,7 +178,10 @@ export function SuccessClient() {
               <Button onClick={handleContinueShopping}>
                 continue shopping
               </Button>
-              <Button variant="outline" onClick={handleDownloadReceipt}>
+              <Button variant="outline" onClick={handlePrintReceipt}>
+                view / print bill
+              </Button>
+              <Button variant="subtle" onClick={handleDownloadReceipt}>
                 <Download className="h-4 w-4" />
                 download receipt
               </Button>
