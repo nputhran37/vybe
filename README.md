@@ -1,10 +1,31 @@
-# VYBE — Wear your frequency
+# VYBE — Style what you own. Discover what you need.
 
-A five-screen capsule-wardrobe shopping flow built for the **Quickeee Software Development Intern — Engineering Assignment**.
+A 100% client-side personal wardrobe stylist & five-screen fashion shopping flow built with **Next.js (App Router)**, **TypeScript**, **Tailwind CSS v4**, **Zustand**, **IndexedDB**, and **Framer Motion**.
 
-Styled like a tailor's fitting-room ledger: warm cream and sand paper tones, hairline rules, editorial `Fraunces` serif paired with `Space Mono` codes/badges, perforated coupon tickets, and a calm dark-ink checkout screen.
+No backend, no database server, and no external AI/ML model required — wardrobe photos live locally in IndexedDB, attributes and outfit combinations run through a deterministic rule-based engine, and payments are mocked.
 
 > **Live demo:** _Add your Vercel deployment URL after importing the repo._
+
+---
+
+## Core flow
+
+1. **Home / Landing (`/`)** — VYBE branding (*"Style what you own. Discover what you need."*), two primary entry paths (**Upload My Wardrobe** & **Describe an Item**), plus quick links to **My Wardrobe**, **Saved Outfits**, **Shop**, and **Bag**.
+2. **Upload My Wardrobe (`/wardrobe`)** — Drag & drop or multi-file image upload stored locally in **IndexedDB** (`vybe-wardrobe-db`). Supports Tops, Bottoms, Dresses, Outerwear, Footwear, and Accessories with editable attributes (category, colour, pattern, fit, style), replace photo, delete, and refresh persistence.
+3. **Describe an Item (`/describe`)** — Manual item description flow with quick presets (e.g. *Dark blue wide-leg jeans*), colour swatches, pattern, fit, style, and notes. Both Path A and Path B feed directly into the same recommendation experience.
+4. **Styling Preferences (`/style`)** — Choose Occasion (`College`, `Casual outing`, `Date`, `Party`, `Office`, `Travel`, `Festive`), Aesthetic (`Minimal`, `Streetwear`, `Old Money`, `Casual`, `Chic`, `Vintage`, `Sporty`), optional colours, fit, weather, coverage, and focus wardrobe items.
+5. **Personalised Outfit Recommendations (`/outfits`)** — Pure rule-based engine (`src/lib/stylistEngine.ts`) generating 4 cohesive looks that **prioritise owned wardrobe items first** and fill only missing slots with matching VYBE catalogue pieces. Includes colour compatibility score, occasion suitability, styling tips, **View Outfit** modal, **Save Outfit**, **Try Another Combination**, individual **Shop Missing Pieces** with size/colour picker, and one-click **Shop Complete Look**.
+6. **Saved Outfits & History (`/saved`)** — Revisit saved outfits or reopen previously generated recommendation batches.
+
+---
+
+## Five mandatory shopping screens (Quickeee assignment)
+
+1. **Product Listing (`/shop`)** — 14 capsule-wardrobe pieces with cohesive local studio photography, palette swatch filter, category chips, search, wishlist, sort (featured, price ↑/↓, discount ↓), inline variant picker + qty stepper, skeleton loader, and empty state.
+2. **Shopping Bag (`/bag`)** — Editable variant dropdown (merges duplicates), qty stepper, remove with **undo** toast, move to wishlist, price breakdown (MRP, discount, coupon, delivery free strictly above `₹999` else `₹49`), `"Add ₹X more"` progress bar, and savings highlight.
+3. **Coupons (`/coupons`)** — 6 mock coupons (flat `WARDROBE500`/`FLAT200`, percentage with cap `WELCOME15`/`STUDENT20`/`NEWYOU10`, delivery waiver `FREESHIP`), `FLAT200` Capsules exclusion, Available vs Unavailable with exact unlock reasons, `best offer` tag, copy code, expandable terms, and manual code validation.
+4. **Checkout & Payment (`/checkout`)** — Dark-ink trust screen with cream Order Summary panel & sticky mobile Pay bar. Saved address with **change** & validated **add new** dialogs, delivery window picker, remembered payment method, **UPI** (apps + format validation + `fail@upi` retry path), **Card** (saved masked cards, 4-digit grouping, Luhn check, Visa/Mastercard/RuPay detection, MM/YY expiry, CVV, name), **Net banking** (quick picks + full list), and **COD** (`< ₹5,000` only).
+5. **Order Success (`/success`)** — Animated draw-on checkmark, Order ID (`VB...`), amount paid, payment method, timestamp, items summary, ETA, working **download receipt** (`.txt`), and **continue shopping** (clears bag and returns to `/shop`).
 
 ---
 
@@ -14,66 +35,14 @@ Styled like a tailor's fitting-room ledger: warm cream and sand paper tones, hai
 | --- | --- |
 | Framework | **Next.js 16** (App Router) |
 | Language | **TypeScript** (strict mode) |
-| Styling | **Tailwind CSS v4** with custom ledger tokens |
+| Styling | **Tailwind CSS v4** (custom warm cream/sand/ink ledger palette) |
 | UI Primitives | Custom Shadcn-style accessible components (`Button`, `Dialog`) |
-| Animations | **Framer Motion** (page transitions, variant reveal, cart layout, confirmation) + SVG checkmark draw |
-| State Management | **Zustand** with `persist` middleware |
-| Persistence | `localStorage` (`vybe-store-v1`) |
-| Data | Local typed mock catalogue, coupons, addresses, and delivery slots |
+| Animations | **Framer Motion** + SVG checkmark draw |
+| State | **Zustand** (`useStore.ts` for cart/coupons/checkout, `useStylistStore.ts` for wardrobe/preferences/outfits) |
+| Persistence | `localStorage` (state & metadata) + **IndexedDB** (uploaded wardrobe images) |
 | Icons | **Lucide React** |
 | Fonts | Google Fonts — **Fraunces** + **Space Mono** |
-| Product Photography | Local cohesive studio assets in `public/images/` (zero broken external URLs) |
-| Deployment | **Vercel** |
-
-> **Typography note:** The project originally started with DM Sans + Playfair Display, and was switched to **Fraunces** + **Space Mono** to faithfully match the final VYBE fitting-room ledger UI design.
-
----
-
-## The five screens
-
-1. **Product listing (`/`)**
-   - 14 capsule-wardrobe products across Tops, Bottoms, Outerwear, Dresses, Accessories, and curated Capsules.
-   - Editorial hero with 4-column feature strip, colour-palette swatch filter (`ink`, `slate`, `sand`, `taupe`, `ivory`), category chips, live search, wishlist toggle, and sort (featured, price ↑/↓, discount ↓).
-   - Inline variant selector (size or colour swatch) + live quantity stepper on cards.
-   - Shimmer skeleton loader, empty state with clear-filters recovery, and live header bag count badge.
-2. **Bag (`/bag`)**
-   - Warm sand ledger surface with editable variant dropdown (merges duplicates automatically), quantity stepper, remove with **undo toast**, and **move to wishlist**.
-   - Single-source-of-truth price breakdown: Total MRP, Discount on MRP, Coupon discount, Delivery (`Free` strictly above ₹999, else ₹49), and Amount payable.
-   - Free-delivery progress indicator (`"Add ₹X more for free delivery."`) and `"You're saving ₹X"` highlight.
-   - Coupon link / applied coupon removal and empty bag state.
-3. **Coupons (`/coupons`)**
-   - Diagonal-striped sand ledger background with perforated ticket cards.
-   - 6 coupons covering flat (`WARDROBE500`, `FLAT200`), percentage with cap (`WELCOME15`, `STUDENT20`, `NEWYOU10`), and delivery waiver (`FREESHIP`).
-   - Category exclusion enforcement (`FLAT200` is not valid on `Capsules`).
-   - Split into **Available** and **Not yet available** with exact unlock reasons, `best offer` highlight, copy code button, expandable terms, and manual code entry with clear validation errors.
-4. **Checkout & payment (`/checkout`)**
-   - High-trust dark-ink (`#252323`) surface paired with a crisp cream Order Summary side panel (and sticky mobile pay bar).
-   - Saved delivery address with working **change** modal and **add new** modal (validated Indian mobile + 6-digit pincode, persisted locally).
-   - Delivery window selector (standard, morning, evening).
-   - Payment methods:
-     - **UPI**: Google Pay, PhonePe, Paytm quick picks + UPI ID format validation.
-     - **Card**: saved masked cards + manual entry grouped in fours, live **Visa / Mastercard / RuPay** detection, Luhn checksum validation, `MM/YY` expiry check, CVV, and cardholder name.
-     - **Net banking**: popular bank quick picks + full bank list dropdown.
-     - **Cash on delivery**: strictly enabled only for orders **under ₹5,000**.
-   - Remembers last used payment method.
-   - Pay button displays exact payable amount, stays disabled until valid, and shows a processing state that blocks double taps.
-5. **Payment success (`/success`)**
-   - Animated SVG draw-on checkmark, Order ID (`VB...`), amount paid, payment method, date & time, shipping city/pincode, items summary, and estimated delivery date.
-   - **Continue shopping** clears the bag, coupon, and order state and returns to `/`.
-   - **Download receipt** generates a clean `.txt` receipt file locally.
-
----
-
-## Testing tips
-
-- **Mock UPI failure & retry:** Select **UPI**, enter `fail@upi`, and click Pay. You'll see a clear failure state with nothing charged and a `try again` button.
-- **Valid test cards (mocked, Luhn-valid):**
-  - Visa: `4532 0151 1283 0366`
-  - Mastercard: `5425 2334 3010 9903`
-  - RuPay: `6070 0000 0000 0002`
-- **Free delivery threshold:** Orders strictly above `₹999` ship free; `₹999` and below incur `₹49` unless `FREESHIP` is applied.
-- **COD rule:** Try adding a Capsule (over `₹5,000`) and selecting Cash on delivery — checkout clearly blocks it and asks for another method.
-- **Persistence:** Refresh at any point — your bag, wishlist, applied coupon, added addresses, delivery window, and last used payment method persist via `localStorage`.
+| Backend / AI | **None** — deterministic rule-based styling & mocked payments |
 
 ---
 
@@ -84,9 +53,9 @@ npm install
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) in your browser.
+Open [http://localhost:3000](http://localhost:3000).
 
-### Quality checks
+### Verification commands
 
 ```bash
 npx tsc --noEmit
@@ -94,37 +63,12 @@ npm run lint
 npm run build
 ```
 
----
+### Testing tips
 
-## Project structure
+- **Quick stylist test:** Go to `/describe`, tap *Dark blue wide-leg jeans*, click **save & style this piece**, choose **College** or **Date**, and click **generate my outfits**.
+- **Mock UPI failure:** On `/checkout`, pick **UPI**, enter `fail@upi`, and click Pay to verify error handling & retry.
+- **Valid Luhn test cards:** Visa `4532 0151 1283 0366`, Mastercard `5425 2334 3010 9903`, RuPay `6070 0000 0000 0002`.
+- **COD limit:** Add any Capsule (`> ₹5,000`) and try selecting Cash on delivery.
+- **Free delivery threshold:** Orders strictly above `₹999` ship free; `₹999` and below incur `₹49` unless `FREESHIP` is applied.
 
-```
-src/
-├── app/
-│   ├── layout.tsx          # Fraunces + Space Mono fonts, metadata, tokens
-│   ├── globals.css         # Ledger surfaces, ticket notch, skeleton, tick draw
-│   ├── page.tsx            # Screen 01: Product listing
-│   ├── bag/page.tsx        # Screen 02: Bag
-│   ├── coupons/page.tsx    # Screen 03: Coupons & offers
-│   ├── checkout/page.tsx   # Screen 04: Checkout & payment
-│   └── success/page.tsx    # Screen 05: Payment success
-├── components/
-│   ├── layout/             # Header, Footer, PageShell, ToastHost
-│   ├── shared/             # OrderSummary (single source of truth UI)
-│   ├── shop/               # ShopClient, ProductCard, ProductSkeletonGrid
-│   ├── bag/                # BagClient
-│   ├── coupons/            # CouponsClient
-│   ├── checkout/           # CheckoutClient
-│   ├── success/            # SuccessClient
-│   └── ui/                 # Customized Button, Dialog primitives
-├── data/                   # catalog.ts, coupons.ts, addresses.ts
-├── lib/                    # format.ts, pricing.ts, validation.ts, utils.ts
-├── store/                  # useStore.ts (Zustand + localStorage)
-└── types/                  # store.ts
-```
-
----
-
-## Thought process
-
-See [THOUGHT_PROCESS.md](./THOUGHT_PROCESS.md) for design direction, architectural decisions, trade-offs, and next steps.
+See [THOUGHT_PROCESS.md](./THOUGHT_PROCESS.md) for architecture and design trade-offs.

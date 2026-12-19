@@ -51,11 +51,11 @@ export function inferAttributesFromFilename(filename: string): {
   }
 
   let color = "beige";
-  if (/(black|ink|charcoal|dark)/.test(lower)) color = "black";
-  else if (/(white|ivory|cream|ecru|off white)/.test(lower)) color = "white";
-  else if (/(navy|indigo|blue)/.test(lower) && /pastel|baby|sky|light/.test(lower))
+  if (/(navy|indigo|blue)/.test(lower) && /pastel|baby|sky|light/.test(lower))
     color = "pastel-blue";
   else if (/(navy|indigo|denim|blue)/.test(lower)) color = "dark-blue";
+  else if (/(black|ink|charcoal|dark)/.test(lower)) color = "black";
+  else if (/(white|ivory|cream|ecru|off white)/.test(lower)) color = "white";
   else if (/(grey|gray|slate)/.test(lower)) color = "grey";
   else if (/(taupe|brown|tan|camel|mocha)/.test(lower)) color = "taupe";
   else if (/(olive|sage|green|khaki)/.test(lower)) color = "olive";
@@ -165,9 +165,28 @@ function findMatchingProduct(
   seedOffset: number,
   excludeIds: Set<string>
 ): Product | undefined {
-  const candidates = PRODUCTS.filter(
+  const baseCandidates = PRODUCTS.filter(
     (p) => p.category === role && !excludeIds.has(p.id)
   );
+  const modestyFiltered =
+    preferences.modesty === "Full coverage"
+      ? baseCandidates.filter(
+          (p) => !/(cami|slip)/i.test(p.name)
+        )
+      : baseCandidates;
+  const fallbackAll =
+    modestyFiltered.length > 0
+      ? modestyFiltered
+      : PRODUCTS.filter(
+          (p) =>
+            p.category === role &&
+            !(
+              preferences.modesty === "Full coverage" &&
+              /(cami|slip)/i.test(p.name)
+            )
+        );
+  const candidates =
+    fallbackAll.length > 0 ? fallbackAll : baseCandidates;
   if (candidates.length === 0) return undefined;
 
   const scored = candidates.map((product) => {

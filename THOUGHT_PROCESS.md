@@ -1,51 +1,45 @@
-# Thought Process — VYBE ("Wear your frequency")
+# Thought Process — VYBE
 
-## Design direction
+## Product & design direction
 
-Instead of building a generic white-and-blue e-commerce template, **VYBE** is styled like a **tailor's fitting-room ledger**:
+**VYBE** (*"Style what you own. Discover what you need."*) flips typical e-commerce on its head: instead of dropping users straight into a grid pushing them to buy more, the landing experience puts the user's **existing wardrobe** first and treats shopping as a surgical step to fill real gaps.
 
-- **Five-tone paper palette:** `--ink` (`#252323`), `--slate` (`#70798c`), `--cream` (`#f5f1ed`), `--sand` (`#dad2bc`), `--taupe` (`#a99985`), paired with muted terracotta errors (`#7a3b2e` on light, `#e7b39e` on dark).
-- **Screen-specific atmosphere:** Each step of the flow shifts surface subtly so shoppers intuitively *feel* where they are:
-  1. **Shop** — warm cream ledger grid with crisp 1px hairline dividers.
-  2. **Bag** — muted sand sheet that slows browsing down for review.
-  3. **Coupons** — diagonally striped sand ledger with perforated ticket notches.
-  4. **Checkout** — deep ink dark canvas for focus and trust, paired with a bright cream Order Summary panel.
-  5. **Success** — soft radial sand-to-cream glow with an animated checkmark.
-- **Typography:** Optical-size **Fraunces** (serif with italic accents) paired with **Space Mono** for coupon codes, badges, and SKUs, with `tabular-nums` so prices never jitter during quantity updates.
-- **Cohesive local imagery:** All 14 catalogue assets are stored locally in `public/images/` on matching warm sand backdrops, avoiding external CDN flakiness and broken images.
+Visually, the entire app shares a cohesive **tailor's fitting-room ledger** aesthetic:
+- **Warm editorial palette:** `--cream` (`#f5f1ed`), `--sand` (`#dad2bc`), `--taupe` (`#a99985`), `--ink` (`#252323`), and muted `--slate` (`#70798c`).
+- **Typography:** Optical-size **Fraunces** serif paired with **Space Mono** for badges, codes, metadata, and SKUs (`tabular-nums` prevents jitter).
+- **Screen-specific atmosphere:** Each phase shifts subtly — warm cream for styling/catalogue, muted sand for Bag, diagonally striped sand with perforated ticket notches for Coupons, deep ink for Checkout focus & trust, and a soft radial glow for Order Success.
 
 ## Key engineering decisions
 
-1. **Single source of truth for pricing (`src/lib/pricing.ts`):**
-   Every screen — Bag, Coupons, Checkout, and Success — computes totals through `calculatePriceBreakdown()` and `evaluateCoupons()`. That guarantees amounts always agree across screens and handles subtle edge cases:
-   - Free delivery triggers strictly *above* `₹999` (`₹1,000+` is free, `₹999` pays `₹49`).
-   - `FREESHIP` waives the `₹49` fee only when delivery would otherwise apply, so it never wrongly claims `"best offer"` on orders that already qualify for free delivery.
-   - `FLAT200` enforces its real category exclusion (`Capsules`).
-   - `amountPayable` is checked strictly `< ₹5,000` for Cash on Delivery eligibility.
+1. **Zero backend, zero external AI model:**
+   - Everything runs 100% locally in the browser for instant speed, complete privacy, and easy deployment on Vercel.
+   - `src/lib/imageDb.ts` compresses uploaded photos on a canvas and stores them in **IndexedDB** (`vybe-wardrobe-db`) so multiple phone photos survive refreshes without blowing past `localStorage`'s 5 MB quota.
+   - `src/lib/stylistEngine.ts` implements a clean, UI-agnostic rule-based recommendation engine: filename attribute suggestions (always editable/confirmable by the user), colour harmony scoring, weather/modesty/occasion filtering, owned-first outfit assembly, and real catalogue SKU matching for missing items.
 
-2. **Hydration-safe persistence (`src/store/useStore.ts`):**
-   Zustand `persist` stores cart items (keyed as `${productId}::${variantId}`), wishlist, applied coupon, saved addresses, delivery window, last payment method, and last order in `localStorage`. A lightweight `useHasHydrated()` hook prevents React hydration mismatches between SSR and client state.
+2. **Separated Zustand stores:**
+   - `useStore.ts` handles the commerce flow (bag, wishlist, coupons, addresses, delivery window, remembered payment method, order).
+   - `useStylistStore.ts` handles wardrobe metadata, styling preferences, current recommendation batch, saved outfits, and outfit history.
+   - Both persist cleanly to `localStorage` and use `useSyncExternalStore` hydration guards to eliminate SSR hydration mismatches.
 
-3. **Variant merging & Undo recovery:**
-   Changing an item's variant in the Bag automatically merges quantities if the destination variant is already present, instead of creating duplicate rows. Removing an item or moving it to the wishlist triggers a toast with one-click **undo**.
+3. **Single source of truth for pricing (`src/lib/pricing.ts`):**
+   - Bag, Coupons, Checkout, and Success all compute totals through `calculatePriceBreakdown()` and `evaluateCoupons()`.
+   - Enforces free delivery strictly above `₹999`, `FREESHIP` waiver logic, `FLAT200` Capsules exclusion, and COD `< ₹5,000`.
 
-4. **Strict checkout validation & mocked safety:**
-   - UPI format regex validation + `fail@upi` test hook for experiencing failure & retry.
-   - Card input auto-grouping in fours, `MM/YY` auto-formatting with past-expiry check, Luhn checksum validation, and live Visa / Mastercard / RuPay prefix detection.
-   - Pay button stays disabled until the active method is valid and locks immediately during processing to prevent double taps.
+4. **Seamless handoff from styling to shopping:**
+   - Missing pieces inside any outfit card link directly to real catalogue items with inline size/colour selection or one-click **Shop Complete Look** straight into `/bag`.
+   - Navigation stays calm and uncluttered, revealing the 5-step Quickeee shopping stepper (`1 · shop → 5 · done`) automatically when inside the shopping routes.
 
-5. **Accessibility & responsiveness (`360px` to `1440px`):**
-   Visible `:focus-visible` outlines, semantic landmarks, `aria-pressed` / `aria-current` / `aria-live` announcements, `role="alert"` inline errors, Escape-dismissible dialogs, sticky mobile Pay bar, and `prefers-reduced-motion` support.
+5. **Scope discipline:**
+   - Intentionally omitted the separate "Explore different ways to style existing clothes" mode per product scope, keeping the primary journey sharp: Upload/Describe → Styling Preferences → Personalised Outfits → Shop Missing Pieces → Checkout → Order Success.
 
 ## Trade-offs
 
-- **Client-side only:** No real backend or payment gateway (per assignment brief). Orders, addresses, and student-ID verification are mocked locally.
-- **No external image CDN:** Storing generated photography in `public/images/` keeps the app 100% reliable and fast with zero network failures, at the cost of a slightly larger repository size (~2–5 MB total).
-- **Capsule product collage (`p13`):** Generated from the actual studio photos of the 5 pieces included in *The Neutral Capsule* so shoppers immediately see the real garments inside the bundle.
+- **Filename-based attribute prefill:** Without an external vision model, image uploads infer initial tags from the filename and always expose one-click attribute editing for accuracy.
+- **Footwear recommendations:** The 14-piece studio catalogue covers Tops, Bottoms, Outerwear, Dresses, Accessories, and Capsules; when a user lacks footwear, outfits provide a curated neutral footwear pairing tip rather than recommending a mismatched SKU.
+- **Client-side only:** No real backend or payment gateway; orders, addresses, and receipt generation are mocked locally.
 
-## What I'd improve with more time
+## Next steps with more time
 
-- Add a dedicated product detail sheet/route (`/product/[slug]`) with outfit-pairing previews showing *which* pieces from the catalogue pair together visually.
-- Add automated unit tests (Vitest) for `src/lib/pricing.ts` and `src/lib/validation.ts`, plus Playwright E2E coverage across all five screens.
-- Support URL-synced filters (`?category=Tops&palette=sand&sort=price-asc`) so filtered views can be shared and bookmarked.
-- Add a keyboard-accessible command palette (`Cmd+K`) to jump between pieces, coupons, and bag.
+- Add optional on-device color extraction (reading dominant pixel color from the uploaded wardrobe photo canvas) to prefill colour even more accurately with zero backend.
+- Add Vitest unit tests covering `stylistEngine.ts`, `pricing.ts`, and `validation.ts`, plus Playwright E2E checks across desktop and mobile viewports.
+- Add URL-synced filters on `/shop`.
