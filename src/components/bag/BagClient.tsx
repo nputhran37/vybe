@@ -1,8 +1,9 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import { Heart, Minus, Plus, Trash2 } from "lucide-react";
 import { findProductById } from "@/data/catalog";
@@ -15,9 +16,12 @@ import {
 } from "@/store/useStore";
 import { PageShell } from "@/components/layout/PageShell";
 import { OrderSummary } from "@/components/shared/OrderSummary";
+import { SilkTransition } from "@/components/bag/SilkTransition";
 import { Button } from "@/components/ui/button";
 
 export function BagClient() {
+  const router = useRouter();
+  const [enteringCheckout, setEnteringCheckout] = useState(false);
   const hydrated = useHasHydrated();
   const bag = useVybeStore((s) => s.bag);
   const appliedCouponCode = useVybeStore((s) => s.appliedCouponCode);
@@ -29,6 +33,14 @@ export function BagClient() {
 
   const appliedCoupon = getAppliedCoupon(appliedCouponCode);
   const breakdown = calculatePriceBreakdown(bag, appliedCoupon);
+
+  const handleProceedToCheckout = () => {
+    if (enteringCheckout) return;
+    setEnteringCheckout(true);
+    window.setTimeout(() => {
+      router.push("/checkout");
+    }, 640);
+  };
 
   return (
     <PageShell screen="bag">
@@ -195,11 +207,14 @@ export function BagClient() {
                   showDeliveryHint
                   showSavings
                   action={
-                    <Link href="/checkout" className="block">
-                      <Button size="lg" className="w-full text-[0.94rem] font-medium">
-                        proceed to checkout
-                      </Button>
-                    </Link>
+                    <Button
+                      size="lg"
+                      onClick={handleProceedToCheckout}
+                      disabled={enteringCheckout}
+                      className="w-full text-[0.94rem] font-medium"
+                    >
+                      proceed to checkout
+                    </Button>
                   }
                 />
               </aside>
@@ -207,6 +222,7 @@ export function BagClient() {
           </div>
         )}
       </div>
+      <SilkTransition active={enteringCheckout} />
     </PageShell>
   );
 }

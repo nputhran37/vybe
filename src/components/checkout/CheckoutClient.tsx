@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { motion } from "framer-motion";
 import { Lock, CheckCircle2, CreditCard, ShieldCheck } from "lucide-react";
 import {
   BANKS_ALL,
@@ -295,6 +296,18 @@ export function CheckoutClient() {
 
   return (
     <PageShell screen="checkout">
+      {/* Subtle receding silk sheen on entry */}
+      <motion.div
+        aria-hidden="true"
+        initial={{ opacity: 0.7 }}
+        animate={{ opacity: 0 }}
+        transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+        className="pointer-events-none fixed inset-0 z-50 bg-ink"
+        style={{
+          backgroundImage:
+            "radial-gradient(ellipse 85% 60% at 50% 35%, rgba(218,210,188,0.18) 0%, transparent 60%)",
+        }}
+      />
       <div className="mx-auto max-w-[1180px] px-[clamp(16px,4vw,40px)] pb-32 lg:pb-16">
         {!hydrated ? (
           <div className="py-12 grid grid-cols-1 lg:grid-cols-[1.4fr_1fr] gap-7">
