@@ -46,66 +46,66 @@ export function HomeClient() {
   return (
     <PageShell screen="home">
       {/* Full-Bleed Editorial Hero */}
-      <section className="relative w-full overflow-hidden border-b border-taupe bg-ink min-h-[600px] sm:min-h-[660px] lg:min-h-[740px] flex flex-col justify-end">
+      <section className="relative w-full overflow-hidden border-b border-taupe bg-ink min-h-[620px] sm:min-h-[680px] lg:min-h-[760px] flex flex-col justify-between">
         <Image
           src="/images/hero-vybe.jpg"
           alt="VYBE editorial campaign — tailored oxblood and espresso suiting"
           fill
           priority
           sizes="100vw"
-          className="object-cover object-[50%_24%] sm:object-[50%_22%]"
+          className="object-cover object-[50%_26%] sm:object-[50%_24%]"
         />
 
-        {/* Multi-stop editorial scrims — lets the photography shine while keeping bold copy crisp */}
+        {/* Light top & bottom scrims so the models shine unobstructed in the center */}
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-t from-ink/88 via-ink/20 to-transparent"
-        />
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-r from-ink/55 via-transparent to-transparent"
+          className="absolute inset-0 bg-gradient-to-b from-ink/80 via-ink/10 to-ink/75"
         />
 
-        {/* Minimal, bold headline & two primary CTAs */}
-        <div className="relative z-10 mx-auto w-full max-w-[1180px] px-[clamp(16px,4vw,40px)] pt-48 pb-12 sm:pb-16">
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
+        {/* Top editorial statement */}
+        <div className="relative z-10 mx-auto w-full max-w-[1180px] px-[clamp(16px,4vw,40px)] pt-10 sm:pt-14 text-center">
+          <motion.h1
+            initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.45, ease: "easeOut" }}
-            className="max-w-[780px]"
+            className="text-[clamp(1.7rem,4.4vw,3.5rem)] leading-[1.04] font-semibold tracking-[0.02em] text-cream uppercase drop-shadow-sm"
           >
-            <h1 className="text-[clamp(2.8rem,7vw,5.4rem)] leading-[0.94] font-bold tracking-[-0.03em] text-cream drop-shadow-md">
-              Style what you own.
-              <br />
-              <i className="font-semibold italic text-sand">
-                Discover what you need.
-              </i>
-            </h1>
+            Don&apos;t follow the vibe.{" "}
+            <i className="font-normal italic normal-case tracking-[-0.01em] text-sand">
+              Set it.
+            </i>
+          </motion.h1>
+        </div>
 
-            {/* Primary entry paths */}
-            <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-3 max-w-[520px]">
-              <Link
-                href="/wardrobe"
-                className="group flex items-center justify-between gap-3 bg-cream px-5 py-4 text-ink transition-colors hover:bg-sand"
-              >
-                <span className="flex items-center gap-2.5 text-[0.96rem] font-bold">
-                  <Camera className="h-[18px] w-[18px] shrink-0" strokeWidth={1.9} />
-                  Upload My Wardrobe
-                </span>
-                <ArrowRight className="h-4 w-4 shrink-0 transition-transform group-hover:translate-x-1" />
-              </Link>
+        {/* Bottom minimal CTAs */}
+        <div className="relative z-10 mx-auto w-full max-w-[1180px] px-[clamp(16px,4vw,40px)] pb-8 sm:pb-11">
+          <motion.div
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.45, delay: 0.1, ease: "easeOut" }}
+            className="mx-auto grid max-w-[520px] grid-cols-1 sm:grid-cols-2 gap-3"
+          >
+            <Link
+              href="/wardrobe"
+              className="group flex items-center justify-between gap-3 bg-cream px-5 py-3.5 text-ink transition-colors hover:bg-sand"
+            >
+              <span className="flex items-center gap-2.5 text-[0.9rem] font-semibold">
+                <Camera className="h-[17px] w-[17px] shrink-0" strokeWidth={1.7} />
+                Upload My Wardrobe
+              </span>
+              <ArrowRight className="h-4 w-4 shrink-0 transition-transform group-hover:translate-x-1" />
+            </Link>
 
-              <Link
-                href="/describe"
-                className="group flex items-center justify-between gap-3 border border-cream/75 bg-ink/45 px-5 py-4 text-cream backdrop-blur-sm transition-colors hover:bg-cream hover:text-ink"
-              >
-                <span className="flex items-center gap-2.5 text-[0.96rem] font-bold">
-                  <PenLine className="h-[18px] w-[18px] shrink-0" strokeWidth={1.9} />
-                  Describe an Item
-                </span>
-                <ArrowRight className="h-4 w-4 shrink-0 transition-transform group-hover:translate-x-1" />
-              </Link>
-            </div>
+            <Link
+              href="/describe"
+              className="group flex items-center justify-between gap-3 border border-cream/65 bg-ink/45 px-5 py-3.5 text-cream backdrop-blur-sm transition-colors hover:bg-cream hover:text-ink"
+            >
+              <span className="flex items-center gap-2.5 text-[0.9rem] font-medium">
+                <PenLine className="h-[17px] w-[17px] shrink-0" strokeWidth={1.7} />
+                Describe an Item
+              </span>
+              <ArrowRight className="h-4 w-4 shrink-0 transition-transform group-hover:translate-x-1" />
+            </Link>
           </motion.div>
         </div>
       </section>
