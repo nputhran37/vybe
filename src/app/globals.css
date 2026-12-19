@@ -47,6 +47,28 @@ body {
 }
 
 /* Screen-specific ledger paper surfaces */
+[data-screen="home"] {
+  background: radial-gradient(
+    ellipse 85% 50% at 50% 0%,
+    #ebe4d6 0%,
+    var(--cream) 70%
+  );
+}
+
+[data-screen="wardrobe"],
+[data-screen="describe"] {
+  background-color: var(--cream);
+}
+
+[data-screen="style"] {
+  background-color: #efeae0;
+}
+
+[data-screen="outfits"],
+[data-screen="saved"] {
+  background-color: var(--cream);
+}
+
 [data-screen="shop"] {
   background-color: var(--cream);
 }
