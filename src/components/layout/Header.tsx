@@ -9,6 +9,7 @@ import { useStylistStore } from "@/store/useStylistStore";
 import { cn } from "@/lib/utils";
 
 const MAIN_NAV = [
+  { href: "/", label: "Home" },
   { href: "/wardrobe", label: "My Wardrobe" },
   { href: "/saved", label: "Saved Outfits" },
   { href: "/shop", label: "Shop" },
@@ -87,9 +88,11 @@ export function Header({
         >
           {MAIN_NAV.map((item) => {
             const active =
-              item.href === "/shop"
-                ? inShoppingFlow
-                : pathname.startsWith(item.href);
+              item.href === "/"
+                ? pathname === "/"
+                : item.href === "/shop"
+                  ? inShoppingFlow
+                  : pathname.startsWith(item.href);
             return (
               <Link
                 key={item.href}

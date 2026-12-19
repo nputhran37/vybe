@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Lock, CheckCircle2, CreditCard, ShieldCheck } from "lucide-react";
@@ -295,7 +296,25 @@ export function CheckoutClient() {
 
   return (
     <PageShell screen="checkout">
-      <div className="mx-auto max-w-[1180px] px-[clamp(16px,4vw,40px)] pb-32 lg:pb-16">
+      <div className="relative isolate min-h-[calc(100dvh-130px)]">
+        {/* Moody monochrome editorial backdrop */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 -z-10 overflow-hidden bg-ink"
+        >
+          <Image
+            src="/images/checkout-bg.jpg"
+            alt=""
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover object-[50%_18%] opacity-55"
+          />
+          <div className="absolute inset-0 bg-gradient-to-b from-ink/78 via-ink/68 to-ink/88" />
+          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_25%,rgba(37,35,35,0.72)_100%)]" />
+        </div>
+
+        <div className="relative z-10 mx-auto max-w-[1180px] px-[clamp(16px,4vw,40px)] pb-32 lg:pb-16">
         {!hydrated ? (
           <div className="py-12 grid grid-cols-1 lg:grid-cols-[1.4fr_1fr] gap-7">
             <div className="space-y-4">
@@ -340,7 +359,7 @@ export function CheckoutClient() {
               {/* Left column: Address, Slot, Payment */}
               <div className="space-y-5">
                 {/* Address Block */}
-                <section className="border border-slate p-5">
+                <section className="border border-slate/75 bg-ink/72 p-5 backdrop-blur-md">
                   <div className="flex items-start justify-between gap-3">
                     <div>
                       <div className="flex items-center gap-2">
@@ -388,7 +407,7 @@ export function CheckoutClient() {
                 </section>
 
                 {/* Delivery Slot Picker (nice-to-have) */}
-                <section className="border border-slate p-5">
+                <section className="border border-slate/75 bg-ink/72 p-5 backdrop-blur-md">
                   <h2 className="text-[1rem] font-semibold text-cream mb-3">
                     Delivery window
                   </h2>
@@ -426,7 +445,7 @@ export function CheckoutClient() {
                 </section>
 
                 {/* Payment Method Block */}
-                <section className="border border-slate p-5">
+                <section className="border border-slate/75 bg-ink/72 p-5 backdrop-blur-md">
                   <h2 className="text-[1rem] font-semibold text-cream mb-3.5">
                     Payment method
                   </h2>
@@ -846,7 +865,7 @@ export function CheckoutClient() {
                   showDeliveryHint={false}
                   showSavings
                 />
-                <div className="mt-3 border border-slate/60 px-4 py-3 text-[0.76rem] text-sand/85">
+                <div className="mt-3 border border-slate/70 bg-ink/72 px-4 py-3 text-[0.76rem] text-sand/90 backdrop-blur-md">
                   <strong className="text-cream font-medium">
                     {breakdown.itemCount} piece
                     {breakdown.itemCount === 1 ? "" : "s"}
@@ -860,6 +879,7 @@ export function CheckoutClient() {
             </div>
           </div>
         )}
+        </div>
       </div>
 
       {/* Sticky Mobile Pay Bar */}
