@@ -1,4 +1,4 @@
-# Thought Process — VYBE
+﻿# Thought Process: VYBE
 
 ## Product & design direction
 
@@ -7,7 +7,7 @@
 Visually, the entire app shares a cohesive **tailor's fitting-room ledger** aesthetic:
 - **Warm editorial palette:** `--cream` (`#f5f1ed`), `--sand` (`#dad2bc`), `--taupe` (`#a99985`), `--ink` (`#252323`), and muted `--slate` (`#70798c`).
 - **Typography:** Optical-size **Fraunces** serif paired with **Space Mono** for badges, codes, metadata, and SKUs (`tabular-nums` prevents jitter).
-- **Screen-specific atmosphere:** Each phase shifts subtly — warm cream for styling/catalogue, muted sand for Bag, diagonally striped sand with perforated ticket notches for Coupons, deep ink for Checkout focus & trust, and a soft radial glow for Order Success.
+- **Screen-specific atmosphere:** Each phase shifts subtly: warm cream for styling/catalogue, muted sand for Bag, diagonally striped sand with perforated ticket notches for Coupons, deep ink for Checkout focus & trust, and a soft radial glow for Order Success.
 
 ## Key engineering decisions
 

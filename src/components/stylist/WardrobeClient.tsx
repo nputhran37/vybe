@@ -90,7 +90,7 @@ export function WardrobeClient() {
 
       addWardrobeItems(created);
       showToast(
-        `Added ${created.length} item${created.length === 1 ? "" : "s"} — tap edit to refine attributes`
+        `Added ${created.length} item${created.length === 1 ? "" : "s"}. Tap edit to refine attributes.`
       );
     } catch {
       showToast("Could not process one of the selected images.");
@@ -278,7 +278,7 @@ export function WardrobeClient() {
               Your wardrobe ledger is empty
             </h2>
             <p className="mt-2 text-[0.9rem] text-slate max-w-[44ch] mx-auto">
-              Upload a photo above — or describe a single piece you want to
+              Upload a photo above, or describe a single piece you want to
               build outfits around, like dark blue wide-leg jeans.
             </p>
             <div className="mt-5 flex flex-wrap justify-center gap-3">

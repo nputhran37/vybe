@@ -280,7 +280,7 @@ const AESTHETIC_TIPS: Record<Aesthetic, string[]> = {
     "Try a gentle half-tuck to define your waistline without adding bulk.",
   ],
   Streetwear: [
-    "Play with volume contrast — relaxed outerwear over a clean base layer.",
+    "Play with volume contrast: relaxed outerwear over a clean base layer.",
     "Leave one collar button or hem undone for an unhurried drape.",
   ],
   "Old Money": [
@@ -289,7 +289,7 @@ const AESTHETIC_TIPS: Record<Aesthetic, string[]> = {
   ],
   Casual: [
     "Roll cuffs slightly to show wrists and soften structured fabrics.",
-    "Keep accessories practical — one everyday carryall completes the look.",
+    "Keep accessories practical: one everyday carryall completes the look.",
   ],
   Chic: [
     "Balance sleek lines with one soft element like brushed leather or silk.",
@@ -508,7 +508,7 @@ export function generateOutfitRecommendations(
         colorHex: getColorMeta(shoeColor).hex,
         colorLabel: shoeColor === "black" ? "Black" : "Neutral",
         source: "missing",
-        genericNote: "Recommended finishing pair — wear any similar neutral shoe you own.",
+        genericNote: "Recommended finishing pair. Wear any similar neutral shoe you own.",
       });
     }
 
@@ -538,7 +538,7 @@ export function generateOutfitRecommendations(
 
     const weatherTip =
       preferences.weather === "Warm"
-        ? "Keep layers light and breathable — drape outerwear over your shoulders only indoors."
+        ? "Keep layers light and breathable. Drape outerwear over your shoulders only indoors."
         : preferences.weather === "Cool"
           ? "Layering gives you warmth outdoors while staying sharp once inside."
           : preferences.weather === "Rainy"

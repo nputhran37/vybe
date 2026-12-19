@@ -6,6 +6,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { Heart, Search, ShoppingBag, X } from "lucide-react";
 import { useHasHydrated, useVybeStore } from "@/store/useStore";
 import { useStylistStore } from "@/store/useStylistStore";
+import { AccountMenu } from "@/components/layout/AccountMenu";
 import { cn } from "@/lib/utils";
 
 const MAIN_NAV = [
@@ -72,7 +73,7 @@ export function Header({
         <Link
           href="/"
           className="flex flex-col leading-none whitespace-nowrap"
-          aria-label="VYBE — home"
+          aria-label="VYBE home"
         >
           <span className="text-[1.5rem] font-bold tracking-[-0.02em] text-ink">
             VY<i className="font-medium italic">BE</i>
@@ -186,6 +187,8 @@ export function Header({
               {itemCount}
             </span>
           </Link>
+
+          <AccountMenu />
         </div>
       </div>
 

@@ -218,7 +218,7 @@ export function CheckoutClient() {
       if (payMethod === "upi" && upiId.trim().toLowerCase() === "fail@upi") {
         setProcessing(false);
         setPayError(
-          "Your UPI ID declined this payment. Nothing has been charged — check the ID and try again, or choose another method."
+          "Your UPI ID declined this payment. Nothing has been charged. Check the ID and try again, or choose another method."
         );
         return;
       }
@@ -338,7 +338,7 @@ export function CheckoutClient() {
                 </h1>
                 <p className="mt-0.5 flex items-center gap-1.5 text-[0.78rem] text-sand/80">
                   <ShieldCheck className="h-3.5 w-3.5 text-sand" />
-                  Mocked checkout — no real card details are stored or charged.
+                  Mocked checkout: no real card details are stored or charged.
                 </p>
               </div>
               <Link
@@ -527,7 +527,7 @@ export function CheckoutClient() {
                               role="alert"
                               className="mt-1.5 text-[0.76rem] text-error-dark"
                             >
-                              That doesn&apos;t look like a valid UPI ID — try
+                              That doesn&apos;t look like a valid UPI ID. Try
                               name@bank.
                             </p>
                           ) : null}
@@ -798,7 +798,7 @@ export function CheckoutClient() {
                         >
                           Cash on delivery is only available for orders under
                           ₹5,000. Your order total is{" "}
-                          {formatINR(breakdown.amountPayable)} — please choose
+                          {formatINR(breakdown.amountPayable)}. Please choose
                           UPI, Card, or Net banking.
                         </p>
                       )
@@ -864,7 +864,7 @@ export function CheckoutClient() {
                     {breakdown.itemCount} piece
                     {breakdown.itemCount === 1 ? "" : "s"}
                   </strong>{" "}
-                  —{" "}
+                  ·{" "}
                   {bag
                     .map((item) => `${item.name} (${item.variantLabel})`)
                     .join(", ")}

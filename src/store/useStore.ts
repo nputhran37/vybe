@@ -126,7 +126,7 @@ export const useVybeStore = create<VybeStoreState>()(
             bag: [...state.bag, newItem],
             toast: {
               id: ++toastSeq,
-              message: `Added to your bag — ${variant.label}`,
+              message: `Added to your bag: ${variant.label}`,
             },
           };
         });

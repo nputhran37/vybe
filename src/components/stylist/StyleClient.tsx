@@ -329,7 +329,7 @@ export function StyleClient() {
                       ? ""
                       : "s"
                   } first.`
-                : "No wardrobe items yet — we can still generate starter looks using the VYBE catalogue."}
+                : "No wardrobe items yet. We can still generate starter looks using the VYBE catalogue."}
             </p>
             <Button size="lg" onClick={handleGenerate}>
               <Sparkles className="h-4 w-4" />

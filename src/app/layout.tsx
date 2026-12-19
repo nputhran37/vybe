@@ -18,7 +18,7 @@ const spaceMono = Space_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "VYBE — Wear your frequency",
+  title: "VYBE · Wear your frequency",
   description:
     "A capsule-wardrobe shopping flow designed like a tailor's fitting-room ledger. Shop by colour palette, build outfits intelligently, and check out with ease.",
 };

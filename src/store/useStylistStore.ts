@@ -8,7 +8,13 @@ import type {
   StylingPreferences,
   WardrobeItem,
 } from "@/types/stylist";
-import { deleteWardrobeImage } from "@/lib/imageDb";
+import { clearAllWardrobeImages, deleteWardrobeImage } from "@/lib/imageDb";
+
+export interface MockAccount {
+  name: string;
+  email: string;
+  signedInAt: string;
+}
 
 export const DEFAULT_PREFERENCES: StylingPreferences = {
   gender: "Unisex",
@@ -22,11 +28,16 @@ export const DEFAULT_PREFERENCES: StylingPreferences = {
 };
 
 interface StylistStoreState {
+  account: MockAccount | null;
   wardrobe: WardrobeItem[];
   preferences: StylingPreferences;
   currentBatch: RecommendationBatch | null;
   savedOutfits: OutfitRecommendation[];
   history: RecommendationBatch[];
+
+  loginMock: (name: string, email: string) => void;
+  logoutMock: () => void;
+  deleteMockAccount: () => void;
 
   addWardrobeItem: (item: WardrobeItem) => void;
   addWardrobeItems: (items: WardrobeItem[]) => void;
@@ -46,11 +57,35 @@ interface StylistStoreState {
 export const useStylistStore = create<StylistStoreState>()(
   persist(
     (set, get) => ({
+      account: null,
       wardrobe: [],
       preferences: DEFAULT_PREFERENCES,
       currentBatch: null,
       savedOutfits: [],
       history: [],
+
+      loginMock: (name, email) =>
+        set({
+          account: {
+            name: name.trim(),
+            email: email.trim().toLowerCase(),
+            signedInAt: new Date().toISOString(),
+          },
+        }),
+
+      logoutMock: () => set({ account: null }),
+
+      deleteMockAccount: () => {
+        void clearAllWardrobeImages();
+        set({
+          account: null,
+          wardrobe: [],
+          preferences: DEFAULT_PREFERENCES,
+          currentBatch: null,
+          savedOutfits: [],
+          history: [],
+        });
+      },
 
       addWardrobeItem: (item) =>
         set((state) => ({

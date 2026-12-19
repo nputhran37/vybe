@@ -135,7 +135,7 @@ export function OutfitDetailDialog({
                         </div>
                         <div className="text-[0.74rem] text-slate">
                           {piece.role} · {piece.colorLabel}
-                          {piece.genericNote ? ` — ${piece.genericNote}` : ""}
+                          {piece.genericNote ? ` (${piece.genericNote})` : ""}
                         </div>
                       </div>
                     </div>

@@ -260,7 +260,7 @@ export function CouponsClient() {
 
         {hydrated && activeItems.length === 0 ? (
           <p className="mb-5 border border-dashed border-taupe bg-cream/80 px-4 py-3 text-[0.86rem] text-slate">
-            Your bag is empty, so offers are shown against a ₹0 order — add a
+            Your bag is empty, so offers are shown against a ₹0 order. Add a
             piece first to see what you unlock.
           </p>
         ) : null}
@@ -272,7 +272,7 @@ export function CouponsClient() {
           available.map(renderTicket)
         ) : (
           <p className="text-[0.86rem] text-slate mb-4">
-            None yet — add a little more to your bag to unlock savings.
+            None yet. Add a little more to your bag to unlock savings.
           </p>
         )}
 

@@ -87,6 +87,23 @@ export async function deleteWardrobeImage(id: string): Promise<void> {
   });
 }
 
+export async function clearAllWardrobeImages(): Promise<void> {
+  memoryFallback.clear();
+  const db = await openDb();
+  if (!db) return;
+
+  await new Promise<void>((resolve) => {
+    try {
+      const tx = db.transaction(STORE_NAME, "readwrite");
+      tx.objectStore(STORE_NAME).clear();
+      tx.oncomplete = () => resolve();
+      tx.onerror = () => resolve();
+    } catch {
+      resolve();
+    }
+  });
+}
+
 export async function getAllWardrobeImages(
   ids: string[]
 ): Promise<Record<string, string>> {

@@ -272,7 +272,7 @@ export const PRODUCTS: Product[] = [
     mrp: 14999,
     image: "/images/p13-neutral-capsule.jpg",
     includes:
-      "5 pieces — oxford shirt, wide-leg trouser, blazer, tee, pleat skirt",
+      "5 pieces: oxford shirt, wide-leg trouser, blazer, tee, pleat skirt",
     variants: ["XS", "S", "M", "L"].map((s) => ({
       id: s.toLowerCase(),
       label: s,
@@ -292,7 +292,7 @@ export const PRODUCTS: Product[] = [
     price: 7299,
     mrp: 10999,
     image: "/images/p14-weekend-capsule.jpg",
-    includes: "4 pieces — sweater, denim, tote, belt",
+    includes: "4 pieces: sweater, denim, tote, belt",
     variants: ["XS", "S", "M", "L", "XL"].map((s) => ({
       id: s.toLowerCase(),
       label: s,

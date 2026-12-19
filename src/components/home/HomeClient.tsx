@@ -8,7 +8,6 @@ import { ArrowRight, Camera, PenLine } from "lucide-react";
 import { useHasHydrated } from "@/store/useStore";
 import { useStylistStore } from "@/store/useStylistStore";
 import { PageShell } from "@/components/layout/PageShell";
-import { HeroRipples } from "@/components/home/HeroRipples";
 
 const LOOKBOOK_PREVIEWS = [
   { src: "/images/p3-wool-blazer.jpg", label: "Tailoring" },
@@ -30,11 +29,11 @@ export function HomeClient() {
 
   return (
     <PageShell screen="home">
-      {/* Full-Bleed Editorial Hero with interactive ripple effect */}
-      <HeroRipples className="relative w-full overflow-hidden border-b border-taupe bg-ink min-h-[620px] sm:min-h-[680px] lg:min-h-[760px] flex flex-col justify-between cursor-pointer">
+      {/* Full-Bleed Editorial Hero */}
+      <section className="relative w-full overflow-hidden border-b border-taupe bg-ink min-h-[620px] sm:min-h-[680px] lg:min-h-[760px] flex flex-col justify-between">
         <Image
           src="/images/hero-vybe.jpg"
-          alt="VYBE editorial campaign — tailored oxblood and espresso suiting"
+          alt="VYBE editorial campaign, tailored oxblood and espresso suiting"
           fill
           priority
           sizes="100vw"
@@ -93,7 +92,7 @@ export function HomeClient() {
             </Link>
           </motion.div>
         </div>
-      </HeroRipples>
+      </section>
 
       {/* Cream paper editorial sections below */}
       <div className="mx-auto max-w-[1180px] px-[clamp(16px,4vw,40px)] pb-16">

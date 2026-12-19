@@ -143,7 +143,7 @@ export function DescribeClient() {
   const handleAddAnother = () => {
     const created = createItem();
     if (!created) return;
-    showToast(`Added "${created.name}" — describe another piece`);
+    showToast(`Added "${created.name}". Describe another piece.`);
     setItemType("");
     setNotes("");
     setError("");
@@ -278,7 +278,7 @@ export function DescribeClient() {
             {/* Colour */}
             <div>
               <span className="block font-mono text-[0.7rem] uppercase tracking-[0.1em] text-slate mb-2">
-                Colour — <strong className="text-ink font-normal">{previewColor.label}</strong>
+                Colour: <strong className="text-ink font-normal">{previewColor.label}</strong>
               </span>
               <div className="flex flex-wrap gap-2.5">
                 {COLOR_OPTIONS.map((opt) => (

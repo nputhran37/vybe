@@ -39,7 +39,7 @@ export function buildReceiptHtml(order: Order): string {
           </td>
           <td class="num">${item.quantity}</td>
           <td class="right muted">${formatINR(item.mrp)}</td>
-          <td class="right muted">${lineDiscount > 0 ? "−" + formatINR(lineDiscount) : "—"}</td>
+          <td class="right muted">${lineDiscount > 0 ? "−" + formatINR(lineDiscount) : "-"}</td>
           <td class="right strong">${formatINR(lineTotal)}</td>
         </tr>`;
     })
@@ -54,7 +54,7 @@ export function buildReceiptHtml(order: Order): string {
             ? "Free delivery"
             : order.breakdown.couponDiscount > 0
               ? "−" + formatINR(order.breakdown.couponDiscount)
-              : "—"
+              : "-"
         }</td>
       </tr>`
     : "";
@@ -72,7 +72,7 @@ export function buildReceiptHtml(order: Order): string {
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>VYBE Invoice — ${escapeHtml(order.orderId)}</title>
+  <title>VYBE Invoice · ${escapeHtml(order.orderId)}</title>
   <style>
     :root {
       --ink: #252323;
@@ -295,7 +295,7 @@ export function buildReceiptHtml(order: Order): string {
         <div><strong>${escapeHtml(order.address.fullName)}</strong> <span class="mono" style="font-size:10px;color:#70798c">[${escapeHtml(order.address.tag)}]</span></div>
         <div>${escapeHtml(order.address.line1)}</div>
         ${order.address.line2 ? `<div>${escapeHtml(order.address.line2)}</div>` : ""}
-        <div>${escapeHtml(order.address.city)}, ${escapeHtml(order.address.state)} — ${escapeHtml(order.address.pincode)}</div>
+        <div>${escapeHtml(order.address.city)}, ${escapeHtml(order.address.state)} ${escapeHtml(order.address.pincode)}</div>
         <div>${escapeHtml(maskedPhone)}</div>
       </div>
       <div>
@@ -357,7 +357,7 @@ export function buildReceiptHtml(order: Order): string {
 
     <div class="tax-note">
       <span>Taxable value: ${formatINR(taxableValue)} · CGST (6%): ${formatINR(cgst)} · SGST (6%): ${formatINR(sgst)} (inclusive)</span>
-      <span class="mono">MOCK RECEIPT — NO REAL CHARGE</span>
+      <span class="mono">MOCK RECEIPT · NO REAL CHARGE</span>
     </div>
 
     <div class="foot">
