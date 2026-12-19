@@ -299,6 +299,26 @@ export const PRODUCTS: Product[] = [
       type: "size",
     })),
   },
+  {
+    id: "p15",
+    slug: "sage-floral-tiered-dress",
+    brand: "Field & Form",
+    name: "Sage Floral Tiered Midi Dress",
+    category: "Dresses",
+    gender: "women",
+    palette: "slate",
+    description:
+      "Soft sage cotton-linen midi dress with puff sleeves, tie-front square neckline, and botanical daisy print.",
+    price: 2699,
+    mrp: 3999,
+    image: "/images/p15-floral-dress.jpg",
+    pairs: 4,
+    variants: ["XS", "S", "M", "L", "XL"].map((s) => ({
+      id: s.toLowerCase(),
+      label: s,
+      type: "size",
+    })),
+  },
 ];
 
 export function findProductById(id: string): Product | undefined {
