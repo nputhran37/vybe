@@ -60,9 +60,8 @@ export function StyleClient() {
             <h1 className="text-[clamp(1.8rem,4vw,2.6rem)] font-semibold leading-tight text-ink">
               What are you dressing for?
             </h1>
-            <p className="mt-1 text-[0.94rem] text-slate max-w-[54ch]">
-              Set the mood, occasion, and optional comfort preferences. We build
-              around your existing wardrobe first.
+            <p className="mt-1 text-[0.9rem] text-slate">
+              Your closet comes first.
             </p>
           </div>
           {hydrated && wardrobe.length === 0 ? (

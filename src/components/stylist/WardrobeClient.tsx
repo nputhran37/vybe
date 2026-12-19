@@ -151,10 +151,8 @@ export function WardrobeClient() {
             <h1 className="text-[clamp(1.8rem,4vw,2.6rem)] font-semibold leading-tight text-ink">
               My Wardrobe
             </h1>
-            <p className="mt-1 text-[0.94rem] text-slate max-w-[52ch]">
-              Upload photos of clothes you already own. We suggest initial tags
-              locally from the filename — confirm or edit anything before
-              styling.
+            <p className="mt-1 text-[0.9rem] text-slate">
+              Upload photos. Edit tags anytime.
             </p>
           </div>
           <div className="flex flex-wrap gap-2.5">
@@ -216,14 +214,11 @@ export function WardrobeClient() {
             className="mx-auto h-7 w-7 text-ink/70 mb-2.5"
             strokeWidth={1.4}
           />
-          <h2 className="text-[1.08rem] font-semibold text-ink">
-            {uploading
-              ? "Saving photos to your browser…"
-              : "Drop clothing photos here, or browse"}
+          <h2 className="text-[1.05rem] font-semibold text-ink">
+            {uploading ? "Saving photos…" : "Drop photos here, or browse"}
           </h2>
-          <p className="mt-1 text-[0.83rem] text-slate">
-            Select multiple JPG, PNG, or WebP files. Stored privately via
-            IndexedDB so they stay after refresh.
+          <p className="mt-1 text-[0.8rem] text-slate">
+            JPG, PNG, or WebP. Saved locally.
           </p>
           <div className="mt-4 flex flex-wrap justify-center gap-3">
             <Button

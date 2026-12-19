@@ -106,17 +106,13 @@ export function ShopClient() {
           aria-hidden="true"
           className="absolute inset-0 bg-gradient-to-t from-ink/88 via-ink/30 to-ink/25"
         />
-        <div className="relative z-10 mx-auto w-full max-w-[1180px] px-[clamp(16px,4vw,40px)] pb-8 pt-24">
+        <div className="relative z-10 mx-auto w-full max-w-[1180px] px-[clamp(16px,4vw,40px)] pb-10 pt-24">
           <p className="font-mono text-[0.68rem] tracking-[0.16em] uppercase text-sand/90 mb-2">
-            VYBE · Wear your frequency
+            VYBE · Capsule Edit
           </p>
-          <h1 className="text-[clamp(2rem,4.8vw,3.35rem)] leading-[1.02] font-semibold tracking-[-0.02em] max-w-[14ch] text-cream drop-shadow-sm">
-            Build your wardrobe intelligently.
+          <h1 className="text-[clamp(2.2rem,5vw,3.6rem)] leading-[0.98] font-semibold tracking-[-0.025em] text-cream drop-shadow-sm">
+            Less. <i className="font-normal italic text-sand">Better.</i>
           </h1>
-          <p className="mt-2.5 max-w-[46ch] text-[0.98rem] leading-[1.5] text-cream/85 italic">
-            A capsule wardrobe, assembled rather than accumulated — fewer
-            pieces, all of them wearable together.
-          </p>
         </div>
       </section>
 
@@ -124,36 +120,36 @@ export function ShopClient() {
         {/* Feature Strip */}
         <section className="border-b border-taupe">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
-            <div className="py-4 pr-5 border-b lg:border-b-0 sm:border-r border-taupe">
-              <span className="block text-[0.95rem] font-semibold mb-1 text-ink">
-                Shop by colour palette
+            <div className="py-3.5 pr-5 border-b lg:border-b-0 sm:border-r border-taupe">
+              <span className="block text-[0.92rem] font-semibold text-ink">
+                By palette
               </span>
-              <small className="block text-[0.82rem] leading-[1.4] text-slate max-w-[24ch]">
-                Tap a swatch below to see only pieces in that tone.
+              <small className="block text-[0.78rem] text-slate">
+                Filter by tone.
               </small>
             </div>
-            <div className="py-4 sm:pl-5 lg:px-5 border-b lg:border-b-0 lg:border-r border-taupe">
-              <span className="block text-[0.95rem] font-semibold mb-1 text-ink">
-                Pairs with what you own
+            <div className="py-3.5 sm:pl-5 lg:px-5 border-b lg:border-b-0 lg:border-r border-taupe">
+              <span className="block text-[0.92rem] font-semibold text-ink">
+                Pairs instantly
               </span>
-              <small className="block text-[0.82rem] leading-[1.4] text-slate max-w-[24ch]">
-                Each piece notes how many other pieces it already works with.
+              <small className="block text-[0.78rem] text-slate">
+                Made to mix.
               </small>
             </div>
-            <div className="py-4 pr-5 border-b sm:border-b-0 sm:border-r lg:px-5 border-taupe">
-              <span className="block text-[0.95rem] font-semibold mb-1 text-ink">
-                Fewer pieces, more outfits
+            <div className="py-3.5 pr-5 border-b sm:border-b-0 sm:border-r lg:px-5 border-taupe">
+              <span className="block text-[0.92rem] font-semibold text-ink">
+                Fewer pieces
               </span>
-              <small className="block text-[0.82rem] leading-[1.4] text-slate max-w-[24ch]">
-                Every item here is picked to combine, not compete.
+              <small className="block text-[0.78rem] text-slate">
+                More outfits.
               </small>
             </div>
-            <div className="py-4 sm:pl-5">
-              <span className="block text-[0.95rem] font-semibold mb-1 text-ink">
-                Curated bundles
+            <div className="py-3.5 sm:pl-5">
+              <span className="block text-[0.92rem] font-semibold text-ink">
+                Capsules
               </span>
-              <small className="block text-[0.82rem] leading-[1.4] text-slate max-w-[24ch]">
-                Whole capsules put together for you, under &ldquo;Capsules&rdquo;.
+              <small className="block text-[0.78rem] text-slate">
+                Ready-made sets.
               </small>
             </div>
           </div>

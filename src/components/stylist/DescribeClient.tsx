@@ -160,9 +160,8 @@ export function DescribeClient() {
             <h1 className="text-[clamp(1.8rem,4vw,2.6rem)] font-semibold leading-tight text-ink">
               Describe an item
             </h1>
-            <p className="mt-1 text-[0.94rem] text-slate max-w-[52ch]">
-              Skip the photos. Tell us about a piece you want to style and
-              we&apos;ll build personalised outfits around it.
+            <p className="mt-1 text-[0.9rem] text-slate">
+              No photos needed.
             </p>
           </div>
           <Link href="/wardrobe">

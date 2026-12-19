@@ -17,26 +17,10 @@ const LOOKBOOK_PREVIEWS = [
 ];
 
 const JOURNEY_STEPS = [
-  {
-    num: "01",
-    title: "Upload or describe",
-    body: "Bring pieces you already own — via photos or quick manual notes.",
-  },
-  {
-    num: "02",
-    title: "Set the brief",
-    body: "Choose your occasion, aesthetic, preferred tones, weather and fit.",
-  },
-  {
-    num: "03",
-    title: "Get curated outfits",
-    body: "See 3–5 combinations built around your closet first.",
-  },
-  {
-    num: "04",
-    title: "Shop only what’s missing",
-    body: "Fill gaps directly from the VYBE catalogue and check out seamlessly.",
-  },
+  { num: "01", title: "Upload or describe", body: "Start with what you own." },
+  { num: "02", title: "Set the brief", body: "Occasion, mood, weather." },
+  { num: "03", title: "Get outfits", body: "Your closet comes first." },
+  { num: "04", title: "Fill the gaps", body: "Shop only what’s missing." },
 ];
 
 export function HomeClient() {
@@ -145,15 +129,15 @@ export function HomeClient() {
               <p className="font-mono text-[0.68rem] uppercase tracking-[0.14em] text-slate mb-1">
                 From the VYBE catalogue
               </p>
-              <h2 className="text-[1.45rem] font-semibold text-ink">
-                Quiet essentials built to fill real gaps
+              <h2 className="text-[1.4rem] font-semibold text-ink">
+                Essentials that fill real gaps
               </h2>
             </div>
             <Link
               href="/shop"
               className="text-[0.84rem] text-ink underline underline-offset-4 hover:text-slate"
             >
-              view all 14 pieces →
+              shop all 14 →
             </Link>
           </div>
 
@@ -180,17 +164,10 @@ export function HomeClient() {
         </section>
 
         {/* Philosophy Banner */}
-        <section className="pt-10 flex flex-col sm:flex-row sm:items-end justify-between gap-6">
-          <div>
-            <p className="text-[1.4rem] sm:text-[1.7rem] font-semibold leading-tight text-ink">
-              VYBE — Your wardrobe. Your style. Your VYBE.
-            </p>
-            <p className="mt-1.5 text-[0.9rem] text-slate max-w-[54ch]">
-              Runs 100% locally in your browser using rule-based colour &amp;
-              occasion matching, IndexedDB photo storage, and mocked checkout.
-              Zero accounts, zero backends, zero tracking.
-            </p>
-          </div>
+        <section className="pt-9 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <p className="text-[1.35rem] sm:text-[1.6rem] font-semibold leading-tight text-ink">
+            Style what you own. <i className="font-normal italic text-slate">Discover what you need.</i>
+          </p>
           <Link
             href={hydrated && wardrobe.length > 0 ? "/style" : "/wardrobe"}
             className="inline-flex items-center gap-2 whitespace-nowrap border border-ink px-5 py-3 text-[0.88rem] font-medium text-ink transition-colors hover:bg-ink hover:text-cream"
