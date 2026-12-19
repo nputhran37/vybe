@@ -4,14 +4,8 @@ import React from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import {
-  ArrowRight,
-  BookmarkCheck,
-  Camera,
-  PenLine,
-  ShoppingBag,
-} from "lucide-react";
-import { useHasHydrated, useVybeStore } from "@/store/useStore";
+import { ArrowRight, Camera, PenLine } from "lucide-react";
+import { useHasHydrated } from "@/store/useStore";
 import { useStylistStore } from "@/store/useStylistStore";
 import { PageShell } from "@/components/layout/PageShell";
 
@@ -48,12 +42,6 @@ const JOURNEY_STEPS = [
 export function HomeClient() {
   const hydrated = useHasHydrated();
   const wardrobe = useStylistStore((s) => s.wardrobe);
-  const savedOutfits = useStylistStore((s) => s.savedOutfits);
-  const bag = useVybeStore((s) => s.bag);
-
-  const bagCount = hydrated
-    ? bag.reduce((sum, item) => sum + item.quantity, 0)
-    : 0;
 
   return (
     <PageShell screen="home">
@@ -68,54 +56,40 @@ export function HomeClient() {
           className="object-cover object-[50%_24%] sm:object-[50%_22%]"
         />
 
-        {/* Multi-stop editorial scrims for luminous imagery + razor-sharp text contrast */}
+        {/* Multi-stop editorial scrims — lets the photography shine while keeping bold copy crisp */}
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-t from-ink/92 via-ink/38 to-ink/25"
+          className="absolute inset-0 bg-gradient-to-t from-ink/88 via-ink/20 to-transparent"
         />
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-r from-ink/75 via-ink/20 to-transparent"
+          className="absolute inset-0 bg-gradient-to-r from-ink/55 via-transparent to-transparent"
         />
 
-        {/* Top subtle issue caption */}
-        <div className="absolute top-6 inset-x-0 z-10">
-          <div className="mx-auto flex max-w-[1180px] items-center justify-between px-[clamp(16px,4vw,40px)] font-mono text-[0.65rem] uppercase tracking-[0.16em] text-cream/85">
-            <span>VYBE · Personal Wardrobe Stylist</span>
-            <span className="hidden sm:inline">Issue 01 · Local &amp; Private</span>
-          </div>
-        </div>
-
-        {/* Bottom editorial headline & two primary CTAs */}
-        <div className="relative z-10 mx-auto w-full max-w-[1180px] px-[clamp(16px,4vw,40px)] pt-36 pb-10 sm:pb-12">
+        {/* Minimal, bold headline & two primary CTAs */}
+        <div className="relative z-10 mx-auto w-full max-w-[1180px] px-[clamp(16px,4vw,40px)] pt-48 pb-12 sm:pb-16">
           <motion.div
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.45, ease: "easeOut" }}
-            className="max-w-[650px]"
+            className="max-w-[780px]"
           >
-            <h1 className="text-[clamp(2.4rem,5.8vw,4.45rem)] leading-[0.98] font-semibold tracking-[-0.025em] text-cream drop-shadow-sm">
+            <h1 className="text-[clamp(2.8rem,7vw,5.4rem)] leading-[0.94] font-bold tracking-[-0.03em] text-cream drop-shadow-md">
               Style what you own.
               <br />
-              <i className="font-normal italic text-sand">
+              <i className="font-semibold italic text-sand">
                 Discover what you need.
               </i>
             </h1>
 
-            <p className="mt-4 max-w-[46ch] text-[1rem] sm:text-[1.06rem] leading-[1.55] text-cream/85">
-              Start with the clothes already in your closet. VYBE builds outfits
-              around your occasion and aesthetic — recommending new pieces only
-              where a look genuinely has a gap.
-            </p>
-
             {/* Primary entry paths */}
-            <div className="mt-7 grid grid-cols-1 sm:grid-cols-2 gap-3 max-w-[540px]">
+            <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-3 max-w-[520px]">
               <Link
                 href="/wardrobe"
                 className="group flex items-center justify-between gap-3 bg-cream px-5 py-4 text-ink transition-colors hover:bg-sand"
               >
-                <span className="flex items-center gap-2.5 text-[0.94rem] font-semibold">
-                  <Camera className="h-[18px] w-[18px] shrink-0" strokeWidth={1.7} />
+                <span className="flex items-center gap-2.5 text-[0.96rem] font-bold">
+                  <Camera className="h-[18px] w-[18px] shrink-0" strokeWidth={1.9} />
                   Upload My Wardrobe
                 </span>
                 <ArrowRight className="h-4 w-4 shrink-0 transition-transform group-hover:translate-x-1" />
@@ -123,47 +97,13 @@ export function HomeClient() {
 
               <Link
                 href="/describe"
-                className="group flex items-center justify-between gap-3 border border-cream/65 bg-ink/45 px-5 py-4 text-cream backdrop-blur-sm transition-colors hover:bg-cream hover:text-ink"
+                className="group flex items-center justify-between gap-3 border border-cream/75 bg-ink/45 px-5 py-4 text-cream backdrop-blur-sm transition-colors hover:bg-cream hover:text-ink"
               >
-                <span className="flex items-center gap-2.5 text-[0.94rem] font-medium">
-                  <PenLine className="h-[18px] w-[18px] shrink-0" strokeWidth={1.7} />
+                <span className="flex items-center gap-2.5 text-[0.96rem] font-bold">
+                  <PenLine className="h-[18px] w-[18px] shrink-0" strokeWidth={1.9} />
                   Describe an Item
                 </span>
                 <ArrowRight className="h-4 w-4 shrink-0 transition-transform group-hover:translate-x-1" />
-              </Link>
-            </div>
-
-            {/* Subtle inline links */}
-            <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 font-mono text-[0.7rem] tracking-[0.04em] text-cream/80">
-              <Link
-                href="/wardrobe"
-                className="underline underline-offset-4 hover:text-cream"
-              >
-                My Wardrobe
-                {hydrated && wardrobe.length > 0 ? ` (${wardrobe.length})` : ""}
-              </Link>
-              <Link
-                href="/saved"
-                className="inline-flex items-center gap-1 underline underline-offset-4 hover:text-cream"
-              >
-                <BookmarkCheck className="h-3.5 w-3.5" />
-                Saved Outfits
-                {hydrated && savedOutfits.length > 0
-                  ? ` (${savedOutfits.length})`
-                  : ""}
-              </Link>
-              <Link
-                href="/shop"
-                className="underline underline-offset-4 hover:text-cream"
-              >
-                Browse Shop
-              </Link>
-              <Link
-                href="/bag"
-                className="inline-flex items-center gap-1 underline underline-offset-4 hover:text-cream"
-              >
-                <ShoppingBag className="h-3.5 w-3.5" />
-                Bag ({bagCount})
               </Link>
             </div>
           </motion.div>
