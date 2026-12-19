@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useMemo, useState } from "react";
+import Image from "next/image";
 import { useSearchParams } from "next/navigation";
 import { CATEGORIES, PALETTES, PRODUCTS } from "@/data/catalog";
 import type { PaletteId } from "@/types/store";
@@ -91,21 +92,38 @@ export function ShopClient() {
       showWishOnly={showWishOnly}
       onToggleWishOnly={() => setShowWishOnly((prev) => !prev)}
     >
-      <div className="mx-auto max-w-[1180px] px-[clamp(16px,4vw,40px)]">
-        {/* Editorial Hero */}
-        <section className="pt-10 sm:pt-14 pb-5 border-b border-taupe">
-          <p className="font-mono text-[0.7rem] tracking-[0.14em] uppercase text-slate mb-3">
+      {/* Full-bleed Monochrome Editorial Shop Banner */}
+      <section className="relative w-full overflow-hidden border-b border-taupe bg-ink min-h-[340px] sm:min-h-[420px] lg:min-h-[470px] flex flex-col justify-end">
+        <Image
+          src="/images/checkout-bg.jpg"
+          alt="VYBE monochrome editorial campaign"
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover object-[50%_18%]"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-gradient-to-t from-ink/88 via-ink/30 to-ink/25"
+        />
+        <div className="relative z-10 mx-auto w-full max-w-[1180px] px-[clamp(16px,4vw,40px)] pb-8 pt-24">
+          <p className="font-mono text-[0.68rem] tracking-[0.16em] uppercase text-sand/90 mb-2">
             VYBE · Wear your frequency
           </p>
-          <h1 className="text-[clamp(2.1rem,5vw,3.4rem)] leading-[1.03] font-semibold tracking-[-0.02em] max-w-[12ch] mb-4 text-ink">
+          <h1 className="text-[clamp(2rem,4.8vw,3.35rem)] leading-[1.02] font-semibold tracking-[-0.02em] max-w-[14ch] text-cream drop-shadow-sm">
             Build your wardrobe intelligently.
           </h1>
-          <p className="max-w-[46ch] text-[1.05rem] leading-[1.52] text-slate italic mb-7">
+          <p className="mt-2.5 max-w-[46ch] text-[0.98rem] leading-[1.5] text-cream/85 italic">
             A capsule wardrobe, assembled rather than accumulated — fewer
             pieces, all of them wearable together.
           </p>
+        </div>
+      </section>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border-t border-taupe">
+      <div className="mx-auto max-w-[1180px] px-[clamp(16px,4vw,40px)]">
+        {/* Feature Strip */}
+        <section className="border-b border-taupe">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
             <div className="py-4 pr-5 border-b lg:border-b-0 sm:border-r border-taupe">
               <span className="block text-[0.95rem] font-semibold mb-1 text-ink">
                 Shop by colour palette

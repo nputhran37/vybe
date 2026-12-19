@@ -138,23 +138,6 @@ export function HomeClient() {
           </div>
         </section>
 
-        {/* Editorial Monochrome Campaign Spread (unobstructed) */}
-        <section className="py-10 border-b border-taupe">
-          <div className="relative w-full overflow-hidden border border-taupe bg-ink aspect-[16/9]">
-            <Image
-              src="/images/checkout-bg.jpg"
-              alt="VYBE monochrome editorial campaign portrait"
-              fill
-              sizes="(max-width: 1180px) 100vw, 1100px"
-              className="object-cover object-center"
-            />
-          </div>
-          <div className="mt-3 flex flex-wrap items-center justify-between gap-2 font-mono text-[0.68rem] uppercase tracking-[0.1em] text-slate">
-            <span>The VYBE Collective · Monochrome Study</span>
-            <span>Wear your frequency</span>
-          </div>
-        </section>
-
         {/* Curated Catalogue Preview */}
         <section className="py-10 border-b border-taupe">
           <div className="flex flex-wrap items-end justify-between gap-3 mb-5">
